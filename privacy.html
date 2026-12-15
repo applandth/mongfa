@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>นโยบายความเป็นส่วนตัว · Mongfa</title>
+<link rel="icon" href="img/favicon.png">
+<style>
+body{margin:0;font-family:"IBM Plex Sans Thai",system-ui,sans-serif;background:#f3f8fc;color:#12304e;line-height:1.7}
+main{max-width:760px;margin:0 auto;padding:28px 20px 60px}
+h1{font-size:1.6rem;margin:0 0 4px}h2{font-size:1.15rem;margin:28px 0 8px}
+.meta{color:#56708a;font-size:.9rem;margin:0 0 20px}
+ul{padding-left:22px}li{margin:4px 0}
+.box{background:#fff;border:1px solid #d6e6f2;border-radius:14px;padding:4px 18px 10px;margin-top:14px}
+a{color:#0b6aa0}hr{border:0;border-top:1px solid #d6e6f2;margin:40px 0}
+</style></head><body><main>
+<p><a href="./">← กลับหน้า Mongfa</a></p>
+<h1>นโยบายความเป็นส่วนตัว</h1>
+<p class="meta">แอป Mongfa (มองฟ้า) · ปรับปรุงล่าสุด 16 ธันวาคม 2569</p>
+
+<div class="box">
+<h2>สรุปสั้น ๆ</h2>
+<ul>
+<li>ไม่ต้องสมัครสมาชิก ไม่มีบัญชี ไม่มีโฆษณา ไม่มีตัวติดตาม (analytics)</li>
+<li>ข้อมูลของคุณ เช่น ตำแหน่ง GPS เส้นทาง และบันทึกเที่ยวบิน เก็บไว้ในเครื่องของคุณเท่านั้น</li>
+<li>แอปส่งข้อมูลออกเฉพาะตอนที่ต้องโหลดข้อมูลสาธารณะ (อากาศ เที่ยวบิน ภาพ) และส่งเท่าที่จำเป็น ตามรายการด้านล่าง</li>
+</ul></div>
+
+<h2>ตำแหน่ง (GPS)</h2>
+<ul>
+<li>แอปขอใช้ตำแหน่งเพื่อแสดงว่าตอนนี้เครื่องบินอยู่ตรงไหน ความเร็ว และความสูง</li>
+<li>ระหว่างบิน แอปบันทึกเส้นทางต่อได้แม้ปิดจอ โดยมีการแจ้งเตือน “Mongfa” ค้างไว้ให้เห็นตลอด กด “หยุด GPS” ในการแจ้งเตือนเพื่อหยุดได้ทันที</li>
+<li>ตำแหน่งคำนวณและเก็บในเครื่องเท่านั้น ไม่ส่งขึ้นเซิร์ฟเวอร์ของเรา (เราไม่มีเซิร์ฟเวอร์เก็บข้อมูล)</li>
+<li>ถ้าคุณเปิด “เครื่องบินที่กำลังบินอยู่” แอปจะส่งพิกัดแบบปัดเศษ (ละเอียดประมาณ 10 กม.) ไปที่ adsb.lol เพื่อขอรายการเครื่องบินรอบ ๆ ปิดได้ทุกเมื่อในเมนูชั้นแผนที่</li>
+</ul>
+
+<h2>ข้อมูลที่ส่งไปบริการภายนอก</h2>
+<ul>
+<li><b>Open-Meteo</b> (api.open-meteo.com): พิกัดจุดบนเส้นทางบิน เพื่อขอพยากรณ์อากาศ</li>
+<li><b>aviationweather.gov</b> (NOAA): รหัสสนามบิน เพื่อขอรายงานอากาศ METAR/TAF</li>
+<li><b>adsbdb.com</b> และ <b>adsb.lol</b>: เลขเที่ยวบินที่คุณพิมพ์ เพื่อหาต้นทาง ปลายทาง และตำแหน่งสดของเที่ยวบิน</li>
+<li><b>USGS</b> และ <b>CelesTrak</b>: ขอข้อมูลแผ่นดินไหวและวงโคจรดาวเทียม (ไม่ส่งข้อมูลของคุณ)</li>
+<li><b>Wikipedia / Wikimedia Commons</b>: ชื่อสถานที่ เพื่อโหลดภาพและคำอธิบาย</li>
+<li><b>NASA GIBS</b> และ <b>Esri</b>: ขอภาพดาวเทียมของบริเวณบนแผนที่ที่คุณเปิดดู</li>
+<li>เวอร์ชันจากเว็บไซต์: เช็กไฟล์ version.json บนเว็บนี้วันละครั้ง เพื่อบอกเมื่อมีเวอร์ชันใหม่</li>
+</ul>
+<p>บริการเหล่านี้อาจเห็นหมายเลข IP ของเครื่องตามปกติของการใช้อินเทอร์เน็ต ดูนโยบายของแต่ละบริการได้ที่เว็บของบริการนั้น แอประบุตัวเองเป็น “Mongfa-Android” ไม่ส่งชื่อ อีเมล หรือรหัสเครื่องของคุณ</p>
+
+<h2>สิทธิ์ที่แอปขอ</h2>
+<ul>
+<li>ตำแหน่ง: แสดงตำแหน่งบนแผนที่</li>
+<li>การแจ้งเตือน: บอกเมื่อใกล้ถึงจุดน่าสนใจหรือใกล้ถึงปลายทาง</li>
+<li>อินเทอร์เน็ต: โหลดข้อมูลตามรายการข้างบน (ใช้งานหลักได้แม้ไม่มีเน็ต)</li>
+</ul>
+
+<h2>การลบข้อมูล</h2>
+<p>ข้อมูลทั้งหมดอยู่ในเครื่อง ลบได้โดยล้างข้อมูลแอปในการตั้งค่าของโทรศัพท์ หรือถอนการติดตั้งแอป</p>
+
+<h2>เด็ก</h2>
+<p>แอปไม่ได้ออกแบบมาสำหรับเด็ก และไม่เก็บข้อมูลส่วนตัวของใคร</p>
+
+<h2>ติดต่อ</h2>
+<p>ติดต่อผู้พัฒนา (Appland.TH) ผ่านเพจ Facebook หรือช่องทางที่ระบุในหน้าแอปบน Google Play</p>
+
+<hr>
+<h1 lang="en">Privacy policy</h1>
+<p class="meta" lang="en">Mongfa app · last updated 16 December 2026</p>
+<div lang="en">
+<ul>
+<li>No sign-up, no account, no ads, no analytics or trackers.</li>
+<li>Your location, route and flight log stay on your device. We run no server that stores user data.</li>
+<li>Location is used to show where the plane is, its speed and altitude. During a flight the app keeps recording the route with the screen off, always showing a “Mongfa” notification; tap “หยุด GPS” (Stop GPS) in it to stop. If you turn on “live aircraft”, the app sends coordinates rounded to about 10 km to adsb.lol to get nearby aircraft. You can turn it off any time in the map layers.</li>
+<li>Data sent to outside services, only when needed: route points to Open-Meteo (weather), airport codes to aviationweather.gov (METAR/TAF), the flight number you type to adsbdb.com and adsb.lol, place names to Wikipedia/Wikimedia Commons (photos), map areas to NASA GIBS and Esri (satellite images). USGS and CelesTrak receive no user data. The website version checks version.json on this site once a day.</li>
+<li>These services may see your IP address, as with any internet request. The app identifies itself as “Mongfa-Android” and never sends your name, email or a device ID.</li>
+<li>Permissions: location (map position), notifications (alerts near points of interest and arrival), internet (downloads above; the main features work offline).</li>
+<li>Delete your data by clearing the app's storage in phone settings or uninstalling the app.</li>
+<li>The app is not designed for children.</li>
+<li>Contact the developer (Appland.TH) through the Facebook page or the contact listed on Google Play.</li>
+</ul></div>
+</main></body></html>
