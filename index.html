@@ -36,6 +36,9 @@ header{display:flex;align-items:center;justify-content:space-between;padding:16p
 .small{font-size:14px;color:var(--ink2);margin-top:12px}
 .phone{justify-self:center;width:min(300px,80vw);border-radius:34px;border:8px solid var(--ink);overflow:hidden;box-shadow:0 18px 40px rgba(18,48,78,.25);background:var(--ink)}
 .phone img{display:block;width:100%}
+.pic{position:relative;display:block}.ib{position:absolute;right:6px;bottom:6px;width:36px;height:36px;border:0;background:none;cursor:pointer;display:grid;place-items:center;font:italic 700 14px/1 Georgia,serif;color:#fff;z-index:1}.ib::before{content:"";position:absolute;width:22px;height:22px;border-radius:50%;background:rgba(18,48,78,.6);border:1.5px solid #fff;z-index:-1}
+#crd{border:0;border-radius:20px;padding:18px 20px;max-width:min(420px,90vw);box-shadow:0 18px 40px rgba(18,48,78,.3);color:var(--ink);font-size:15px;line-height:1.7}#crd::backdrop{background:rgba(18,48,78,.4)}#crd b{font-family:Mitr;font-weight:500;display:block;margin-bottom:6px}#crd a{color:#0d7fb0;overflow-wrap:anywhere}#crd form{text-align:right;margin-top:10px}#crd button{border:0;background:var(--sky);color:#fff;border-radius:999px;padding:8px 18px;font:inherit;cursor:pointer}
+.qr{background:#fff;border-radius:22px;padding:12px;max-width:280px;margin:12px auto;text-align:center;box-shadow:0 8px 22px rgba(18,48,78,.12)}.qr canvas{width:100%;height:auto;display:block}.amts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.amts button{border:2px solid var(--sky);background:#fff;color:var(--ink);border-radius:999px;padding:8px 14px;font:inherit;font-weight:600;cursor:pointer;min-height:40px}.amts button[aria-pressed=true]{background:var(--sky);color:#fff}
 .band{background:#fff;border-radius:32px;padding:32px 24px;margin:0 0 28px;box-shadow:0 6px 0 rgba(18,48,78,.08)}
 .band h2{font-size:28px;margin:0 0 6px}
 .band>p{margin:0 0 20px;color:var(--ink2)}
@@ -79,21 +82,21 @@ footer a{color:var(--ink)}
       <a class="btn main" href="download/Mongfa.apk" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M6 10l6 6 6-6M4 20h16"/></svg>โหลดสำหรับ Android</a>
       <a class="btn alt" href="app/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>ลองบนเว็บ</a>
     </div>
-    <p class="small">Android 8 ขึ้นไป · ไฟล์ 2 MB · ฟรี · iPhone: เร็ว ๆ นี้</p>
+    <p class="small">Android 8 ขึ้นไป · ไฟล์ 3 MB · ฟรี ไม่มีโฆษณา · iPhone: ใช้เวอร์ชันเว็บไปก่อน</p>
   </div>
-  <div class="phone"><img src="img/map.jpg" alt="หน้าจอแผนที่ของ Mongfa แสดงเครื่องบิน เส้นทาง และเมืองที่จะผ่าน"></div>
+  <div class="phone"><span class="pic"><img src="img/map.jpg" alt="หน้าจอแผนที่ของ Mongfa แสดงเครื่องบิน เส้นทาง และเมืองที่จะผ่าน"><button class="ib" type="button" aria-label="ที่มาของภาพ" data-cr="ภาพหน้าจอจากแอป Mongfa (Appland.TH)<br>แผนที่ เมือง และยอดเขา: Natural Earth (สาธารณสมบัติ)">i</button></span></div>
 </section>
 
 <section class="band" id="features">
   <h2>ทำอะไรได้บ้าง</h2>
   <p>ออกแบบให้อ่านง่ายเหมือนแอปนำทาง: ปุ่มใหญ่ ตัวหนังสือชัด กดที่ไหนก็ได้ข้อมูล</p>
   <div class="feats">
-    <div class="feat"><img src="img/map.jpg" alt="" loading="lazy"><h3>แผนที่บอกทุกอย่างที่ผ่าน</h3><ul><li>เมือง ภูเขา ภูเขาไฟ สนามบิน</li><li>บอกว่าอยู่ซ้ายหรือขวาของเครื่อง</li><li>อีกกี่นาทีจะผ่าน</li></ul></div>
-    <div class="feat"><img src="img/place.jpg" alt="" loading="lazy"><h3>ภาพจริงและข้อมูลครบ</h3><ul><li>กดที่เมืองหรือภูเขา ได้ข้อมูลทั้งหมดในหน้าเดียว</li><li>ภาพจริงจาก Wikipedia เมื่อมีอินเทอร์เน็ต</li></ul></div>
-    <div class="feat"><img src="img/wind.jpg" alt="" loading="lazy"><h3>ลม เมฆ อากาศ</h3><ul><li>เลือกดูทีละชั้นจากปุ่มเดียว</li><li>ลมที่ความสูงของเครื่องบิน</li><li>แผ่นดินไหวและ Jet stream</li></ul></div>
-    <div class="feat"><img src="img/gloss.jpg" alt="" loading="lazy"><h3>คำยาก กดดูความหมายได้</h3><ul><li>คำที่ขีดเส้นใต้ กดแล้วมีคำอธิบายสั้น ๆ</li><li>เช่น ไอโซบาร์ วงโคจรค้างฟ้า Mach</li></ul></div>
-    <div class="feat"><img src="img/route.jpg" alt="" loading="lazy"><h3>เลือกเที่ยวบินก่อนขึ้นเครื่อง</h3><ul><li>สนามบินต้นทาง–ปลายทาง</li><li>เส้นทางโค้งตามผิวโลก เวลาบิน และเวลาที่ต่างกัน</li></ul></div>
-    <div class="feat"><img src="img/log.jpg" alt="" loading="lazy"><h3>บันทึกเส้นทางเอง</h3><ul><li>เริ่มบันทึกเมื่อเครื่องออกตัว</li><li>ส่งออกเป็นไฟล์ GPX ไปเปิดในแอปแผนที่อื่น</li></ul></div>
+    <div class="feat"><span class="pic"><img src="img/map.jpg" alt="" loading="lazy"><button class="ib" type="button" aria-label="ที่มาของภาพ" data-cr="ภาพหน้าจอจากแอป Mongfa (Appland.TH)<br>แผนที่ เมือง และยอดเขา: Natural Earth (สาธารณสมบัติ)">i</button></span><h3>แผนที่บอกทุกอย่างที่ผ่าน</h3><ul><li>เมือง ภูเขา ภูเขาไฟ สนามบิน</li><li>บอกว่าอยู่ซ้ายหรือขวาของเครื่อง</li><li>อีกกี่นาทีจะผ่าน</li></ul></div>
+    <div class="feat"><span class="pic"><img src="img/place.jpg" alt="" loading="lazy"><button class="ib" type="button" aria-label="ที่มาของภาพ" data-cr="ภาพหน้าจอจากแอป Mongfa (Appland.TH)<br>ภาพภูเขาฟูจิ: “View of Mount Fuji from Ōwakudani 20211202.jpg” โดย Suicasmo · CC BY-SA 4.0 · <a href=&quot;https://commons.wikimedia.org/wiki/File:View_of_Mount_Fuji_from_%C5%8Cwakudani_20211202.jpg&quot;>Wikimedia Commons</a>">i</button></span><h3>ภาพจริงและข้อมูลครบ</h3><ul><li>กดที่เมืองหรือภูเขา ได้ข้อมูลทั้งหมดในหน้าเดียว</li><li>ภาพจริงจาก Wikipedia เมื่อมีอินเทอร์เน็ต</li></ul></div>
+    <div class="feat"><span class="pic"><img src="img/wind.jpg" alt="" loading="lazy"><button class="ib" type="button" aria-label="ที่มาของภาพ" data-cr="ภาพหน้าจอจากแอป Mongfa (Appland.TH)<br>แผนที่ เมือง และยอดเขา: Natural Earth (สาธารณสมบัติ)<br>ข้อมูลลม: Open-Meteo (CC BY 4.0)">i</button></span><h3>ลม เมฆ อากาศ</h3><ul><li>เลือกดูทีละชั้นจากปุ่มเดียว</li><li>ลมที่ความสูงของเครื่องบิน</li><li>แผ่นดินไหวและ Jet stream</li></ul></div>
+    <div class="feat"><span class="pic"><img src="img/gloss.jpg" alt="" loading="lazy"><button class="ib" type="button" aria-label="ที่มาของภาพ" data-cr="ภาพหน้าจอจากแอป Mongfa (Appland.TH) · ภาพวาดประกอบโดย Mongfa">i</button></span><h3>คำยาก กดดูความหมายได้</h3><ul><li>คำที่ขีดเส้นใต้ กดแล้วมีคำอธิบายสั้น ๆ</li><li>เช่น ไอโซบาร์ วงโคจรค้างฟ้า Mach</li></ul></div>
+    <div class="feat"><span class="pic"><img src="img/route.jpg" alt="" loading="lazy"><button class="ib" type="button" aria-label="ที่มาของภาพ" data-cr="ภาพหน้าจอจากแอป Mongfa (Appland.TH)<br>แผนที่ เมือง และยอดเขา: Natural Earth (สาธารณสมบัติ)">i</button></span><h3>เลือกเที่ยวบินก่อนขึ้นเครื่อง</h3><ul><li>สนามบินต้นทาง–ปลายทาง</li><li>เส้นทางโค้งตามผิวโลก เวลาบิน และเวลาที่ต่างกัน</li></ul></div>
+    <div class="feat"><span class="pic"><img src="img/log.jpg" alt="" loading="lazy"><button class="ib" type="button" aria-label="ที่มาของภาพ" data-cr="ภาพหน้าจอจากแอป Mongfa (Appland.TH)">i</button></span><h3>บันทึกเส้นทางเอง</h3><ul><li>เริ่มบันทึกเมื่อเครื่องออกตัว</li><li>ส่งออกเป็นไฟล์ GPX ไปเปิดในแอปแผนที่อื่น</li></ul></div>
   </div>
 </section>
 
@@ -124,23 +127,47 @@ footer a{color:var(--ink)}
   <div class="panel" id="p-web" hidden><p>เปิด <a href="app/">เวอร์ชันเว็บ</a> เพื่อลองดูหน้าตาและเที่ยวบินตัวอย่าง กรุงเทพฯ → โตเกียว ได้เลย ไม่ต้องติดตั้ง</p></div>
 </section>
 
+<section class="band" id="support">
+  <h2>สนับสนุนผู้พัฒนา</h2>
+  <p>Mongfa ให้ใช้ฟรี ไม่มีโฆษณา ถ้าชอบและอยากช่วยค่าพัฒนา โอนผ่านพร้อมเพย์ได้ตามสะดวก</p>
+  <div class="amts" id="amts"></div>
+  <div class="qr"><canvas id="qr" aria-label="QR พร้อมเพย์"></canvas></div>
+  <p class="small" style="text-align:center">สแกนด้วยแอปธนาคาร · เงินบริจาคไม่ทำให้ได้ฟีเจอร์เพิ่ม ทุกคนใช้ได้ครบเท่ากัน</p>
+</section>
+
 <section class="band qa" id="faq">
   <h2>คำถามที่พบบ่อย</h2>
   <details><summary>ต้องใช้อินเทอร์เน็ตไหม</summary><p>ไม่ต้อง แผนที่ เมือง ภูเขา สนามบิน และดาวอยู่ในแอปแล้ว ส่วนที่ต้องใช้เน็ตคือภาพจริงของสถานที่และภาพถ่ายดาวเทียมแบบละเอียด</p></details>
-  <details><summary>ข้อมูลลมและเมฆเป็นของจริงไหม</summary><p>ยังไม่ใช่ ตอนนี้เป็นแอปต้นแบบ ลม เมฆ อุณหภูมิ ความกดอากาศ และพายุเป็นข้อมูลจำลองเพื่อแสดงการทำงาน ห้ามใช้ตัดสินใจเรื่องการบิน</p></details>
+  <details><summary>ข้อมูลลมและเมฆเป็นของจริงไหม</summary><p>เป็นของจริงเมื่อโหลดก่อนบิน: กด เมนู › ก่อนขึ้นเครื่อง › โหลดทั้งหมด ตอนยังมีเน็ต แอปจะโหลดพยากรณ์ลม เมฆ อุณหภูมิ ความกดอากาศ และฝน 48 ชั่วโมง รอบเส้นทางบินของคุณ</p><p>ถ้ายังไม่โหลด แอปจะแสดงข้อมูลตัวอย่าง และบอกไว้ชัดเจนว่าเป็นตัวอย่าง</p><p>ใช้เพื่อดูวิวและเรียนรู้เท่านั้น ห้ามใช้ตัดสินใจเรื่องการบิน</p></details>
+  <details><summary>มีข้อมูลอะไรอีกที่เป็นของจริง</summary><p>แผ่นดินไหว 30 วันล่าสุด (USGS) · วงโคจรดาวเทียม (CelesTrak) · รายงานอากาศสนามบิน METAR/TAF (aviationweather.gov เฉพาะแอป Android)</p></details>
   <details><summary>เปลืองแบตไหม</summary><p>ใช้ GPS อย่างเดียว ไม่ใช้เน็ต แอปลดการวาดหน้าจอเมื่อไม่ได้แตะ และมีปุ่ม <b>หยุด GPS</b> ในแถบแจ้งเตือน</p></details>
   <details><summary>เก็บข้อมูลอะไรของฉันบ้าง</summary><p>ไม่เก็บและไม่ส่งข้อมูลส่วนตัวออกไปไหน เส้นทางที่บันทึกอยู่ในเครื่องคุณเท่านั้น</p></details>
 </section>
 
 <footer>
   ทำโดย <a href="../">Appland.TH</a> · <a href="https://www.facebook.com/appland.th">ติดตามบน Facebook</a><br>
-  ภาพสถานที่จาก Wikipedia / Wikimedia Commons ตามสัญญาอนุญาตของแต่ละภาพ · ข้อมูลแผนที่ Natural Earth
+  แตะ <b>i</b> บนภาพเพื่อดูที่มาของภาพ
 </footer>
+<dialog id="crd"><b>ที่มาของภาพ</b><div id="crt"></div><form method="dialog"><button>ปิด</button></form></dialog>
 </div>
 <script>
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));document.querySelectorAll('.panel').forEach(p=>p.hidden=p.id!=='p-'+b.dataset.p)});
 if(/iPhone|iPad/.test(navigator.userAgent))document.querySelector('[data-p=ios]').click();
 else if(!/Android/.test(navigator.userAgent))document.querySelector('[data-p=web]').click();
+document.querySelectorAll('.ib').forEach(b=>b.onclick=()=>{document.getElementById('crt').innerHTML=b.dataset.cr;document.getElementById('crd').showModal()});
+document.getElementById('crd').onclick=e=>{if(e.target.id==='crd')e.target.close()};
+</script>
+<script src="qrcode.js"></script>
+<script>
+// PromptPay QR (same payload as the app's donation page)
+function crc16(s){let c=0xFFFF;for(let i=0;i<s.length;i++){c^=s.charCodeAt(i)<<8;for(let j=0;j<8;j++)c=c&0x8000?((c<<1)^0x1021)&0xFFFF:(c<<1)&0xFFFF}return c.toString(16).toUpperCase().padStart(4,'0')}
+const tlv=(id,v)=>id+String(v.length).padStart(2,'0')+v,PP='0837809998';let amt=0;
+function payload(a){const p=tlv('00','01')+tlv('01',a?'12':'11')+tlv('29',tlv('00','A000000677010111')+tlv('01','0066'+PP.slice(1)))+tlv('58','TH')+tlv('53','764')+(a?tlv('54',a.toFixed(2)):'')+'6304';return p+crc16(p)}
+function draw(){const q=qrcode(0,'M');q.addData(payload(amt));q.make();const n=q.getModuleCount(),k=4,s=Math.floor(300/(n+k*2)),z=(n+k*2)*s,cv=document.getElementById('qr');cv.width=z;cv.height=z+54;const g=cv.getContext('2d');
+  g.fillStyle='#fff';g.fillRect(0,0,cv.width,cv.height);g.fillStyle='#000';for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))g.fillRect((c+k)*s,(r+k)*s,s,s);
+  g.textAlign='center';g.fillStyle='#12304e';g.font='700 18px sans-serif';g.fillText('พร้อมเพย์ · PromptPay',z/2,z+14);g.fillStyle='#333';g.font='15px sans-serif';g.fillText((amt?amt+' บาท · ':'')+'083-xxx-9998',z/2,z+40);
+  document.getElementById('amts').innerHTML=[0,20,50,100,200].map(a=>`<button type="button" data-a="${a}" aria-pressed="${a===amt}">${a?a+' บาท':'ไม่ระบุ'}</button>`).join('')}
+document.getElementById('amts').onclick=e=>{const b=e.target.closest('[data-a]');if(b){amt=+b.dataset.a;draw()}};draw();
 </script>
 </body>
 </html>
