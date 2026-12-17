@@ -3839,9 +3839,39 @@ function hubDonate(){
 hubDonate.title='สนับสนุนผู้พัฒนา';
 // "มีเวอร์ชันใหม่": only the APK from the website (Play updates its own copy)
 const verGt=(a,b)=>{const x=String(a).split('.').map(Number),y=String(b).split('.').map(Number);for(let i=0;i<3;i++){if((x[i]||0)!==(y[i]||0))return (x[i]||0)>(y[i]||0)}return false};
-function updCheck(){if(IS_PLAY||window.MONGFA_NATIVE!=='android'||!navigator.onLine)return;if(Date.now()-(+lsGet('mf-updchk')||0)<864e5)return;
-  fetch(SUP.site+'/version.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{lsSet('mf-updchk',Date.now());if(v&&verGt(v.version,window.MONGFA_VERSION||'0'))
-    openSheet(`<h2 id="stitle">มี Mongfa เวอร์ชันใหม่</h2><div class="tag">เวอร์ชัน ${v.version} · เครื่องนี้ ${window.MONGFA_VERSION}</div>${v.note?`<p class="lv1">${v.note}</p>`:''}<div class="hbtns"><a class="hb" href="${SUP.site}/download/Mongfa.apk" target="_blank" rel="noopener">⬇️ ดาวน์โหลดเวอร์ชันใหม่</a></div><p class="src">ติดตั้งทับของเดิมได้เลย ข้อมูลในเครื่องยังอยู่</p>`)}).catch(()=>{})}
+// in-app update (owner 2026-12-17: one update system for every Appland app, same as Puna).
+// version.json: latest_version_code / latest_version_name / apk_url / release_notes / force_update / sha256
+// (+ the old version / note for 0.3.0 apps). The website APK downloads, checks the SHA-256 and installs inside the app
+// (android/app/src/site/…/Updater.kt); the Play build has no updater at all.
+const updInApp=()=>!!(window.MF&&MF.updateSupported&&MF.updateSupported());
+function updNorm(v){if(!v)return null;const n=v.release_notes!=null?v.release_notes:v.note;
+  return {version:String(v.latest_version_name||v.version||''),code:+v.latest_version_code||0,apk:v.apk_url||(SUP.site+'/download/Mongfa.apk'),sha:v.sha256||'',
+    notes:Array.isArray(n)?n:n?String(n).split(/\n+/).filter(Boolean):[],force:!!v.force_update}}
+let updWant=null;
+function updAsk(v){updWant=v;
+  openSheet(`<h2 id="stitle">มี Mongfa เวอร์ชันใหม่</h2><div class="tag">เวอร์ชัน ${esc(v.version)} · เครื่องนี้ ${esc(window.MONGFA_VERSION||'')}</div>
+    ${v.notes.length?`<ul class="lv1">${v.notes.slice(0,6).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
+    ${v.force?'<p class="lv1"><b>เวอร์ชันนี้แก้ปัญหาสำคัญ ต้องอัปเดตก่อนใช้งานต่อ</b></p>':''}
+    <div class="hbtns"><button type="button" class="hb" id="updGo">⬇️ ${updInApp()?'อัปเดตเลย':'ดาวน์โหลดเวอร์ชันใหม่'}</button></div>
+    <p class="src" id="updMsg">${updInApp()?'อัปเดตในแอปได้เลย ข้อมูลในเครื่องยังอยู่':'ติดตั้งทับของเดิมได้เลย ข้อมูลในเครื่องยังอยู่'}</p>`);
+  $('#updGo').onclick=updGo}
+function updGo(){const v=updWant;if(!v)return;
+  if(!updInApp()){location.href=v.apk;return}
+  if(!MF.updateCanInstall())return updProgress('perm');
+  updProgress('dl',0);MF.updateStart(v.apk,v.sha,v.version)}
+window.updProgress=(st,x)=>{const m=$('#updMsg'),b=$('#updGo');if(!m)return;
+  if(st==='dl'){m.textContent=(x<0?'กำลังดาวน์โหลด…':`กำลังดาวน์โหลด ${x}%`)+' · อย่าเพิ่งปิดแอป';b.disabled=true}
+  else if(st==='perm'){m.textContent='ทำครั้งเดียว: เปิด “อนุญาตจากแหล่งที่มานี้” ให้ Mongfa แล้วกลับมาที่แอป อัปเดตจะเริ่มเอง';b.textContent='ไปที่การตั้งค่า';b.disabled=false;b.onclick=()=>{lsSet('mf-updperm','1');MF.updatePermission()}}
+  else if(st==='install'){m.textContent='กำลังติดตั้ง… ถ้า Android ถาม ให้กด “อัปเดต” แอปจะเปิดเวอร์ชันใหม่ให้เอง'}
+  else if(st==='fail'){m.textContent='อัปเดตไม่สำเร็จ ลองใหม่อีกครั้ง · ข้อมูลยังอยู่ครบ';b.textContent='ลองใหม่';b.disabled=false;b.onclick=updGo}};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&lsGet('mf-updperm')&&updWant&&updInApp()&&MF.updateCanInstall()){lsSet('mf-updperm','');updGo()}});
+function updCheck(){if(IS_PLAY||window.MONGFA_NATIVE!=='android'||!navigator.onLine)return;
+  fetch(SUP.site+'/version.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{const v=updNorm(j);if(!v||!v.version)return;
+    const myCode=window.MF&&MF.versionCode?+MF.versionCode():0;
+    const isNew=v.code&&myCode?v.code>myCode:verGt(v.version,window.MONGFA_VERSION||'0');if(!isNew)return;
+    // ask once a day for the same version; a forced update asks on every start
+    const [av,at]=String(lsGet('mf-updasked')||'').split('|');
+    if(v.force||av!==v.version||Date.now()-(+at||0)>864e5){lsSet('mf-updasked',v.version+'|'+Date.now());updAsk(v)}}).catch(()=>{})}
 setTimeout(updCheck,6000);
 
 /* ---------- hub: เส้นทาง / บันทึก / เดินอากาศ / METAR / ก่อนบิน / เรียนรู้ ---------- */
@@ -5899,7 +5929,7 @@ window.__back=function(){const q=s=>document.querySelector(s);
   return false};
 PLX.HR=HR;PLX.useRoute=useRoute;PLX.setRoute=setRoute;
 
-const BUILD_ID='1216-0143';
+const BUILD_ID='1217-1852';
 (()=>{const f=()=>{const s=document.querySelector('#sbody');if(s&&s.querySelector('#stitle')&&s.querySelector('#stitle').textContent==='ตั้งค่า'&&!s.querySelector('.bid')){const d=document.createElement('p');d.className='bid';d.style.cssText='font-size:12px;opacity:.6;margin:6px 0 0';d.textContent='รุ่นข้อมูล '+BUILD_ID+(LIVE.on?' · GPS ทำงาน':' · ยังไม่ได้รับ GPS');s.appendChild(d)}};new MutationObserver(f).observe(document.body,{subtree:true,childList:true})})();
 
 /* ---------- อภิธานศัพท์: คำเฉพาะในหน้าข้อมูลจะขีดเส้นใต้ แตะแล้วเปิดคำอธิบาย ---------- */
