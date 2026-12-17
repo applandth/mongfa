@@ -47,6 +47,7 @@ header{display:flex;align-items:center;justify-content:space-between;padding:16p
 .feat img{width:100%;border-radius:16px;aspect-ratio:9/12;object-fit:cover;object-position:top}
 .feat h3{margin:4px 4px 0;font-size:19px}
 .feat ul{margin:0;padding:0 4px 4px 22px;font-size:15.5px}
+.new{outline:4px solid var(--sun)}
 .how{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;counter-reset:s}
 .how div{background:var(--cream);border-radius:22px;padding:16px 18px;position:relative}
 .how div::before{counter-increment:s;content:counter(s);position:absolute;top:-12px;left:16px;width:32px;height:32px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-family:'Mitr';font-size:16px}
@@ -82,9 +83,20 @@ footer a{color:var(--ink)}
       <a class="btn main" href="download/Mongfa.apk" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M6 10l6 6 6-6M4 20h16"/></svg>โหลดสำหรับ Android</a>
       <a class="btn alt" href="app/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>ลองบนเว็บ</a>
     </div>
-    <p class="small">Android 8 ขึ้นไป · ไฟล์ประมาณ 6 MB · ฟรี ไม่มีโฆษณา · iPhone: ใช้เวอร์ชันเว็บไปก่อน</p>
+    <p class="small">เวอร์ชัน 0.3.1 · Android 8 ขึ้นไป · ไฟล์ประมาณ 6 MB · ฟรี ไม่มีโฆษณา · iPhone: ใช้เวอร์ชันเว็บไปก่อน</p>
   </div>
   <div class="phone"><span class="pic"><img src="img/map.jpg" alt="หน้าจอแผนที่ของ Mongfa แสดงเครื่องบิน เส้นทาง และเมืองที่จะผ่าน"><button class="ib" type="button" aria-label="ที่มาของภาพ" data-cr="ภาพหน้าจอจากแอป Mongfa (Appland.TH)<br>แผนที่ ถนน เมือง และยอดเขา: Natural Earth (สาธารณสมบัติ)<br>เครื่องบินที่กำลังบิน: adsb.lol (ODbL)">i</button></span></div>
+</section>
+
+<section class="band new" id="new">
+  <h2>🆕 มีอะไรใหม่</h2>
+  <p>เพิ่มเข้ามาในเวอร์ชัน 0.2–0.3.1 (ธันวาคม 2569)</p>
+  <div class="feats">
+    <div class="feat"><span class="pic"><img src="img/route.jpg" alt="หน้าตั้งค่าการเดินทาง" loading="lazy"><button class="ib" type="button" aria-label="ที่มาของภาพ" data-cr="ภาพหน้าจอจากแอป Mongfa (Appland.TH)<br>แผนที่ ถนน เมือง และยอดเขา: Natural Earth (สาธารณสมบัติ)<br>เครื่องบินที่กำลังบิน: adsb.lol (ODbL)">i</button></span><h3>ใส่เที่ยวบินของคุณ</h3><ul><li>พิมพ์เลขเที่ยวบิน เช่น TG640 หรือชื่อสนามบิน</li><li>แอปจำการเดินทางไว้ เปิดใหม่ไม่ต้องตั้งซ้ำ</li><li>ดูเครื่องบินของคุณและลำอื่นที่กำลังบินจริง (แอป Android ตอนมีเน็ต)</li></ul></div>
+    <div class="feat"><span class="pic"><img src="img/pre.jpg" alt="หน้าก่อนขึ้นเครื่อง มีปุ่มโหลดทั้งหมด" loading="lazy"><button class="ib" type="button" aria-label="ที่มาของภาพ" data-cr="ภาพหน้าจอจากแอป Mongfa (Appland.TH)<br>พยากรณ์อากาศ: Open-Meteo (CC BY 4.0)<br>แผ่นดินไหว: USGS · ดาวเทียม: CelesTrak">i</button></span><h3>โหลดอากาศจริงไว้ก่อนบิน</h3><ul><li>กดปุ่มเดียว ได้ลม เมฆ อุณหภูมิ และฝน 48 ชั่วโมงข้างหน้า</li><li>รอบเส้นทางบินของคุณ</li><li>เปิดดูต่อบนเครื่องได้โดยไม่มีเน็ต</li></ul></div>
+    <div class="feat"><span class="pic"><img src="img/layers.jpg" alt="หน้าเลือกชั้นข้อมูลบนแผนที่" loading="lazy"><button class="ib" type="button" aria-label="ที่มาของภาพ" data-cr="ภาพหน้าจอจากแอป Mongfa (Appland.TH)<br>แผนที่ ถนน เมือง และยอดเขา: Natural Earth (สาธารณสมบัติ)<br>เครื่องบินที่กำลังบิน: adsb.lol (ODbL)">i</button></span><h3>แผนที่ละเอียดขึ้น</h3><ul><li>ถนน ทางรถไฟ แม่น้ำ และทะเลสาบทั่วโลก</li><li>แบบแผนที่การ์ตูนสดใส หรือกลางคืนเห็นแสงไฟเมือง</li><li>แผ่นดินไหว 30 วันล่าสุดจาก USGS</li></ul></div>
+  </div>
+  <div class="note"><b>อัปเดตในแอปได้แล้ว (Android):</b> มีเวอร์ชันใหม่ แอปถามแล้วติดตั้งให้ ไม่ต้องกลับมาโหลดที่เว็บ</div>
 </section>
 
 <section class="band" id="features">
@@ -95,8 +107,10 @@ footer a{color:var(--ink)}
     <div class="feat"><span class="pic"><img src="img/place.jpg" alt="" loading="lazy"><button class="ib" type="button" aria-label="ที่มาของภาพ" data-cr="ภาพหน้าจอจากแอป Mongfa (Appland.TH)<br>ภาพภูเขาฟูจิ: “View of Mount Fuji from Ōwakudani 20211202.jpg” โดย Suicasmo · CC BY-SA 4.0 · <a href=&quot;https://commons.wikimedia.org/wiki/File:View_of_Mount_Fuji_from_%C5%8Cwakudani_20211202.jpg&quot;>Wikimedia Commons</a>">i</button></span><h3>ภาพจริงและข้อมูลครบ</h3><ul><li>กดที่เมืองหรือภูเขา ได้ข้อมูลทั้งหมดในหน้าเดียว</li><li>ภาพจริงจาก Wikipedia เมื่อมีอินเทอร์เน็ต</li></ul></div>
     <div class="feat"><span class="pic"><img src="img/wind.jpg" alt="" loading="lazy"><button class="ib" type="button" aria-label="ที่มาของภาพ" data-cr="ภาพหน้าจอจากแอป Mongfa (Appland.TH)<br>แผนที่ เมือง และยอดเขา: Natural Earth (สาธารณสมบัติ)<br>ข้อมูลลม: Open-Meteo (CC BY 4.0)">i</button></span><h3>ลม เมฆ อากาศ</h3><ul><li>เลือกดูทีละชั้นจากปุ่มเดียว</li><li>ลมที่ความสูงของเครื่องบิน</li><li>แผ่นดินไหวและ Jet stream</li></ul></div>
     <div class="feat"><span class="pic"><img src="img/gloss.jpg" alt="" loading="lazy"><button class="ib" type="button" aria-label="ที่มาของภาพ" data-cr="ภาพหน้าจอจากแอป Mongfa (Appland.TH) · ภาพวาดประกอบโดย Mongfa">i</button></span><h3>คำยาก กดดูความหมายได้</h3><ul><li>คำที่ขีดเส้นใต้ กดแล้วมีคำอธิบายสั้น ๆ</li><li>เช่น ไอโซบาร์ วงโคจรค้างฟ้า Mach</li></ul></div>
-    <div class="feat"><span class="pic"><img src="img/route.jpg" alt="" loading="lazy"><button class="ib" type="button" aria-label="ที่มาของภาพ" data-cr="ภาพหน้าจอจากแอป Mongfa (Appland.TH)<br>แผนที่ ถนน เมือง และยอดเขา: Natural Earth (สาธารณสมบัติ)<br>เครื่องบินที่กำลังบิน: adsb.lol (ODbL)">i</button></span><h3>ตั้งค่าการเดินทาง</h3><ul><li>พิมพ์ชื่อสนามบิน รหัส หรือเลขเที่ยวบิน เช่น TG640</li><li>เส้นทางโค้งตามผิวโลก เวลาบิน และเวลาที่ต่างกัน</li><li>ดูเครื่องบินของคุณและลำอื่นที่กำลังบินอยู่ (แอป Android ต้องมีเน็ต)</li></ul></div>
+    <div class="feat"><span class="pic"><img src="img/sky.jpg" alt="หน้าท้องฟ้าเหนือเครื่องบิน แสดงกลุ่มดาวและดาวเทียม" loading="lazy"><button class="ib" type="button" aria-label="ที่มาของภาพ" data-cr="ภาพหน้าจอจากแอป Mongfa (Appland.TH)<br>วงโคจรดาวเทียม: CelesTrak">i</button></span><h3>ดูดาวและดาวเทียม</h3><ul><li>กลุ่มดาว ดาวเคราะห์ และดวงจันทร์เหนือเครื่องบิน</li><li>ดาวเทียมที่กำลังผ่าน แตะเพื่ออ่านข้อมูล</li><li>หันมือถือไปทางไหน เห็นท้องฟ้าทางนั้น</li></ul></div>
     <div class="feat"><span class="pic"><img src="img/log.jpg" alt="" loading="lazy"><button class="ib" type="button" aria-label="ที่มาของภาพ" data-cr="ภาพหน้าจอจากแอป Mongfa (Appland.TH)">i</button></span><h3>บันทึกเส้นทางเอง</h3><ul><li>เริ่มบันทึกเมื่อเครื่องออกตัว</li><li>ส่งออกเป็นไฟล์ GPX ไปเปิดในแอปแผนที่อื่น</li></ul></div>
+    <div class="feat"><span class="pic"><img src="img/metar.jpg" alt="หน้า METAR / TAF" loading="lazy"><button class="ib" type="button" aria-label="ที่มาของภาพ" data-cr="ภาพหน้าจอจากแอป Mongfa (Appland.TH)">i</button></span><h3>รายงานอากาศแบบนักบิน</h3><ul><li>อ่าน METAR และ TAF ของสนามบิน</li><li>แตะรหัสแต่ละตัว มีคำแปลภาษาไทย</li><li>รายงานจริงของสนามบินดูได้ในแอป Android</li></ul></div>
+    <div class="feat"><span class="pic"><img src="img/learn.jpg" alt="หน้าเรียนรู้ทั้งหมด" loading="lazy"><button class="ib" type="button" aria-label="ที่มาของภาพ" data-cr="ภาพหน้าจอจากแอป Mongfa (Appland.TH)">i</button></span><h3>เรียนรู้และทำแบบทดสอบ</h3><ul><li>เรื่องการบิน อากาศ และท้องฟ้า แบบสั้น ๆ</li><li>มีแบบทดสอบให้ลองทำ</li></ul></div>
   </div>
 </section>
 
