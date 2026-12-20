@@ -39,9 +39,9 @@ button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--sun);outli
 .chip{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:18px;background:var(--sun);color:#12304e;font-family:var(--f-display);font-weight:500;font-size:14px;box-shadow:var(--shadow);white-space:nowrap}
 .chip.plain{background:var(--panel);color:var(--ink)}
 #tripbtn span{overflow:hidden;text-overflow:ellipsis}#tripbtn svg{flex:none}
-#tripbtn.need{background:#ff7a59;color:#fff;animation:tpulse 2.4s ease-in-out infinite}#tripbtn.need svg{fill:#fff}
-@keyframes tpulse{0%,100%{box-shadow:var(--shadow)}50%{box-shadow:0 0 0 5px rgba(255,122,89,.35),var(--shadow)}}
-@media (prefers-reduced-motion:reduce){#tripbtn.need{animation:none}}
+#tripbtn.need{position:relative;background:#ff7a59;color:#fff}#tripbtn.need::after{content:"";position:absolute;inset:-5px;border-radius:23px;border:5px solid rgba(255,122,89,.4);opacity:0;pointer-events:none;will-change:opacity;animation:tpulse 2.4s ease-in-out 5}#tripbtn.need svg{fill:#fff}
+@keyframes tpulse{50%{opacity:1}}
+@media (prefers-reduced-motion:reduce){#tripbtn.need::after{animation:none}}
 .flrow{display:flex;gap:8px;margin-top:8px}.flrow input{flex:1;min-width:0;margin-top:0!important}.flok{margin-top:10px;font-size:14.5px}
 .hb.ghost{background:var(--panel2);color:var(--ink)}
 .trafrow{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--panel2);border-radius:18px;padding:10px 14px;margin:0 0 12px;color:var(--ink)}.trafrow b{display:block;font-size:15px}.trafrow small{display:block;font-size:12.5px;color:var(--ink2);line-height:1.4}
@@ -230,7 +230,7 @@ button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--sun);outli
 .bar{height:10px;border-radius:5px;background:var(--panel2);overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .18s}
 .hul{padding-left:20px;font-size:14px;line-height:1.6}
 .setrow small{display:block;font-size:12px;color:var(--ink2);font-weight:500}
-.glowbtn{display:block;width:100%;margin:12px 0 4px;padding:12px 14px;border-radius:18px;background:linear-gradient(90deg,#38c6f7,#a99cff);color:#06243b;font-weight:700;font-size:15px;animation:glow 1.8s ease-in-out infinite}
+.glowbtn{display:block;width:100%;margin:12px 0 4px;padding:12px 14px;border-radius:18px;background:linear-gradient(90deg,#38c6f7,#a99cff);color:#06243b;font-weight:700;font-size:15px;animation:glow 1.8s ease-in-out 4}
 @keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(120,200,255,.7),0 0 10px rgba(120,200,255,.5)}50%{box-shadow:0 0 0 7px rgba(120,200,255,0),0 0 22px rgba(160,150,255,.9)}}
 .specs{margin:12px 0;background:var(--panel2);border-radius:18px;padding:4px 14px}.spec{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:14px;line-height:1.4}.spec:last-child{border:0}.spec span{color:var(--ink2);flex:none;max-width:48%}.spec b{text-align:right;font-weight:600}
 #topbar>.chip:first-child{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;padding:0 11px}#topbar .plain{padding:0 10px;flex:none}#topbar .roundbtn{flex:none}
@@ -3032,12 +3032,24 @@ function render(){
 function loop(now){
   if(st.rate>0&&st.s<TOT){const dt=Math.min(.1,(now-(loop.t||now))/1000);tSim+=dt*st.rate;st.s=sOfT(tSim);if(st.s>=TOT-1){st.rate=0;paintDemo()}dirty=true;tick.need=true}
   loop.t=now;
-  if(st.follow){const p=plane();const k=.2,dl=wrapLon(p[1]-st.lon);const nl=st.lat+(p[0]-st.lat)*k;if(Math.abs(p[0]-st.lat)+Math.abs(dl)>1e-5){st.lat=nl;st.lon=wrapLon(st.lon+dl*k);dirty=true}}
+  if(st.follow){const p=plane();const k=.5,dl=wrapLon(p[1]-st.lon);const nl=st.lat+(p[0]-st.lat)*k;if(Math.abs(p[0]-st.lat)+Math.abs(dl)>1e-5){st.lat=nl;st.lon=wrapLon(st.lon+dl*k);dirty=true}}
   // battery + slow phones: full speed only while a finger is on the map; otherwise ~15 fps, and none behind full-screen pages
   const cover=!document.getElementById('hub').hidden||document.body.classList.contains('skyon'),busy=ptrs.size>0;
-  if((dirty||!reduce)&&!cover&&(busy||now-(loop.r||0)>66)){render();loop.r=now}
+  // 2026-12-19 battery: nothing changed → only the pulsing ring moves: 4 fps for 20 s after the last touch, then none; following the plane 4 fps, the demo flight 8 fps; full speed only under a finger
+  if(busy)loop.touch=now;
+  const idle=!dirty&&(reduce||now-(loop.touch||0)>20000);
+  if(!idle&&!cover&&(busy||now-(loop.r||0)>(st.rate>0?125:250))){render();loop.r=now}
   if(tick.need&&now-(tick.t||0)>200){tick();tick.t=now}
-  requestAnimationFrame(loop)}
+  if(document.hidden){document.addEventListener('visibilitychange',()=>requestAnimationFrame(loop),{once:true});return}
+  // every requestAnimationFrame makes the phone build a whole frame (60 a second): full speed only under a finger, else wake ~10 times a second
+  if(busy)requestAnimationFrame(loop);else setTimeout(wake,dirty?50:100)}
+// between frames: ask the phone for a frame only when something will be drawn (a finger, a change, the demo flight, the pulse, the map catching up with the plane)
+window.PLX=Object.assign(window.PLX||{},{loopState:()=>({dirty,tick:tick.need,rate:st.rate,s:st.s,TOT,touch:loop.touch,now:performance.now(),follow:st.follow,ptrs:ptrs.size,reduce})}); // ไว้ทดสอบ
+function wake(){if(document.hidden){document.addEventListener('visibilitychange',()=>requestAnimationFrame(loop),{once:true});return}
+  if(!document.getElementById('hub').hidden||document.body.classList.contains('skyon')){setTimeout(wake,200);return} // a full-screen page covers the map
+  const now=performance.now();let go=ptrs.size>0||dirty||tick.need||(st.rate>0&&st.s<TOT)||(!reduce&&now-(loop.touch||0)<20000);
+  if(!go&&st.follow){const p=plane();go=Math.abs(p[0]-st.lat)+Math.abs(wrapLon(p[1]-st.lon))>1e-5}
+  if(go){loop.t=now;requestAnimationFrame(loop)}else setTimeout(wake,100)}
 
 /* ---------- UI: rail, legend, stats, alert ---------- */
 function buildRail(){const b=$('#layerbtn');b.innerHTML=`<svg viewBox="0 0 24 24">${ICON[st.layer]}</svg><span>${LNAME[st.layer]}</span><svg class="cv" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 12.5l9 5 9-5M3 17l9 5 9-5"/></svg>`;b.onclick=openLayers}
@@ -5929,7 +5941,7 @@ window.__back=function(){const q=s=>document.querySelector(s);
   return false};
 PLX.HR=HR;PLX.useRoute=useRoute;PLX.setRoute=setRoute;
 
-const BUILD_ID='1217-1852';
+const BUILD_ID='1220-1654';
 (()=>{const f=()=>{const s=document.querySelector('#sbody');if(s&&s.querySelector('#stitle')&&s.querySelector('#stitle').textContent==='ตั้งค่า'&&!s.querySelector('.bid')){const d=document.createElement('p');d.className='bid';d.style.cssText='font-size:12px;opacity:.6;margin:6px 0 0';d.textContent='รุ่นข้อมูล '+BUILD_ID+(LIVE.on?' · GPS ทำงาน':' · ยังไม่ได้รับ GPS');s.appendChild(d)}};new MutationObserver(f).observe(document.body,{subtree:true,childList:true})})();
 
 /* ---------- อภิธานศัพท์: คำเฉพาะในหน้าข้อมูลจะขีดเส้นใต้ แตะแล้วเปิดคำอธิบาย ---------- */
