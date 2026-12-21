@@ -1,0 +1,22 @@
+name: world weather
+on:
+  schedule:
+    - cron: '20 */6 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: wx
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 wxbuild/wx_world.py
+      - run: |
+          git config user.name "mongfa-bot"
+          git config user.email "mongfa-bot@users.noreply.github.com"
+          git add wx/world.json
+          git commit -m "world weather $(date -u +%FT%H:%MZ)" || exit 0
+          git pull --rebase origin main
+          git push origin main
