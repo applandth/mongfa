@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="th">
-<head><script>window.MONGFA_VERSION=window.MONGFA_VERSION||'0.4.3'</script>
+<head><script>window.MONGFA_VERSION=window.MONGFA_VERSION||'0.4.4'</script>
 <meta charset="utf-8">
 <title>Mongfa · มองฟ้า</title>
 <meta name="claude:search" content="แอปแผนที่สำหรับผู้โดยสารเครื่องบิน แสดงตำแหน่งเครื่องบินบนแผนที่ ชั้นข้อมูลลม เมฆ อุณหภูมิ พายุ และกระแสลมกรด พร้อมแถบสี ป้ายบอกค่า และหน้าต่างอธิบายแบบเป็นชั้นๆ มีแจ้งเตือนภูเขาและเมืองที่จะบินผ่าน หน้าตาสดใสโค้งมนแบบแอปนำทางสำหรับครอบครัว ใช้ GPS ในมือถือ ทำงานออฟไลน์">
@@ -30,6 +30,8 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;paddin
 button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 #app{position:relative;height:100%;max-width:480px;margin:0 auto;overflow:hidden;background:var(--ocean);touch-action:none}
 #map{position:absolute;inset:0;width:100%;height:100%;display:block}
+/* owner 2026-12-22: the rings must grow smoothly → CSS animation (60 fps on the GPU) instead of redrawing the map */
+#pulses{position:absolute;inset:0;pointer-events:none;overflow:hidden}#pulses .pz{position:absolute;left:0;top:0;will-change:transform}#pulses .pz i{position:absolute;left:0;top:0;border-radius:50%;border:3px solid #fff;opacity:0;animation:pzg 1.8s cubic-bezier(.22,.61,.36,1) infinite;will-change:transform,opacity}@keyframes pzg{0%{transform:scale(var(--s0,.5));opacity:.85}100%{transform:scale(1);opacity:0}}@media (prefers-reduced-motion:reduce){#pulses{display:none}}#pulses.off{display:none}
 .pill{background:var(--panel);border-radius:14px;box-shadow:var(--shadow)}
 /* top */
 #top{position:absolute;left:12px;right:12px;top:max(10px,env(safe-area-inset-top));display:flex;flex-direction:column;gap:8px;z-index:5}
@@ -169,7 +171,9 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--accent);ou
 .ibtn{position:absolute;right:6px;bottom:6px;width:34px;height:34px;border:0;background:none;padding:0;display:grid;place-items:center;cursor:pointer;z-index:1;font:italic 700 13px/1 Georgia,serif;color:#fff}.ibtn::before{content:'';position:absolute;width:20px;height:20px;border-radius:50%;background:rgba(10,25,45,.55);border:1.5px solid rgba(255,255,255,.85);z-index:-1}
 #mapi{width:34px;height:34px;align-self:center}#mapi[hidden]{display:none}#mapi::before{background:rgba(10,25,45,.7)}
 .art svg{display:block;width:100%;height:auto}
-#sbody ul.srcl{font-size:13px;color:var(--ink2)}#sbody ul.bl,#sbody ol.bl{margin:6px 0 10px;padding-left:22px;line-height:1.55}#sbody ul.bl li,#sbody ol.bl li{margin:4px 0}#sbody ul.bl li::marker{color:var(--accent)}#sbody ol.bl li::marker{color:var(--accent);font-weight:700}
+#sbody ul.srcl{font-size:13px;color:var(--ink2)}#sbody ul.bl,#sbody ol.bl{margin:6px 0 10px;padding-left:22px;line-height:1.55}#sbody ul.bl li,#sbody ol.bl li{margin:4px 0}#sbody ul.bl li::marker{color:var(--accent)}
+#sbody .airo{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}#sbody .airo button{min-height:44px;padding:0 14px;border-radius:14px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);font-family:var(--f-display);font-weight:600;font-size:14px}
+#legend #lvinfo{display:flex;align-items:center;gap:6px;width:100%;min-height:44px;margin:0 0 4px;padding:0 10px;border:1px solid var(--line);border-radius:12px;background:var(--panel2);color:var(--ink);font-family:var(--f-display);font-size:13.5px;text-align:left}#legend #lvinfo b{font-weight:700;white-space:nowrap}#legend #lvinfo span{flex:1;min-width:0;color:var(--ink2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#legend #lvinfo i{font-style:normal;color:var(--accent);font-weight:700}#sbody ol.bl li::marker{color:var(--accent);font-weight:700}
 #sbody details.hdet{margin:6px 0 12px;border:1px solid var(--line);border-radius:12px;padding:0 12px}#sbody details.hdet summary{min-height:44px;display:flex;align-items:center;font-weight:600;font-size:14px;color:var(--accent);cursor:pointer}#sbody details.hdet[open]{padding-bottom:10px}
 #sbody h2{font-family:var(--f-display);font-weight:600;font-size:24px;line-height:1.2;margin:0 44px 4px 0;text-wrap:balance}
 #sbody .tag{font-size:13px;font-weight:700;color:var(--ink2);margin:2px 0 8px;line-height:1.45}#stitle{overflow-wrap:anywhere}
@@ -188,8 +192,8 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--accent);ou
 .wprof{margin:6px 0 12px}
 .wprow{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:14px}
 .wprow.cur{background:rgba(31,184,240,.10);outline:1px solid var(--accent)}.wprow.cur .wbar{background:rgba(0,0,0,.35)}
-.wprow .wh{width:62px;flex:none;font-weight:700;font-size:14px;line-height:1.1}
-.wprow .wh small{display:block;font-size:11px;color:var(--ink2)}
+.wprow .wh{width:112px;flex:none;font-weight:700;font-size:14px;line-height:1.25}
+.wprow .wh small{display:block;font-size:11px;color:var(--ink2);white-space:nowrap;margin-top:2px}
 .wprow .wbar{flex:1;height:12px;border-radius:6px;background:var(--panel2)}
 .wprow .wbar i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,#6ee0c4,#ffe27a,#ff6b8a)}
 .wprow b{width:48px;text-align:right;font-family:var(--f-display);font-weight:500;font-size:15px}
@@ -274,7 +278,7 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--accent);ou
 #fold{height:44px!important}
 .unit{height:44px!important;min-width:44px;justify-content:center}
 #legend .lname{min-height:44px}
-#lvsl,#legend .lvrow2 #lvsl{height:44px}
+#lvsl,#legend .lvrow2 #lvsl{height:44px}#legend .lvrow2 #clsl{flex:1;min-width:0;height:44px;margin:0;accent-color:var(--accent)}
 #legend .lvrow2{margin:6px 0 2px}
 #legend .seg2{gap:6px;padding:0;background:none}#legend .seg2 button{min-height:44px;min-width:44px;background:var(--panel2)}
 #scrub{height:44px;top:-15px;width:calc(100% + 17px)}#more{margin-left:4px}
@@ -307,7 +311,7 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--accent);ou
 </head>
 <body>
 <div id="app">
-  <canvas id="map" aria-label="แผนที่เส้นทางบิน"></canvas>
+  <canvas id="map" aria-label="แผนที่เส้นทางบิน"></canvas><div id="pulses" aria-hidden="true"></div>
 
   <div id="top">
     <div id="topbar">
@@ -2747,7 +2751,7 @@ async function wxDownload(pts,onp,world){
 async function wxFetchGrid(G,locs,onp,key){const {la0,lo0,st,ny,nx}=G,LV=G.lv;
   // level 1000 in the world grid = ground values (2 m temperature, 10 m wind); the route grid asks the real 1000 hPa
   const gnd=!!G.glob,lvName=l=>gnd&&l===1000?null:l;
-  const vars=['pressure_msl','cloud_cover','precipitation'];LV.forEach(l=>lvName(l)?vars.push(`wind_speed_${l}hPa`,`wind_direction_${l}hPa`,`temperature_${l}hPa`):vars.push('wind_speed_10m','wind_direction_10m','temperature_2m'));
+  const vars=['pressure_msl','cloud_cover_low','cloud_cover_mid','cloud_cover_high','precipitation'];LV.forEach(l=>lvName(l)?vars.push(`wind_speed_${l}hPa`,`wind_direction_${l}hPa`,`temperature_${l}hPa`):vars.push('wind_speed_10m','wind_direction_10m','temperature_2m'));
   const res=[],CH=48,wt=Math.max(1,vars.length/10);
   for(let k=0;k<locs.length;k+=CH){const part=locs.slice(k,k+CH);
     await wxPace(part.length*wt,f=>onp&&onp(k/locs.length,'wait',f));
@@ -2762,7 +2766,9 @@ async function wxFetchGrid(G,locs,onp,key){const {la0,lo0,st,ny,nx}=G,LV=G.lv;
   const put=(k,f)=>{const a=new Array(nt*N);for(let t=0;t<nt;t++)for(let q=0;q<N;q++){let x=f(res[q],t);if(x==null||isNaN(x))x=q?a[t*N+q-1]:0;a[t*N+q]=x}v[k]=a};
   const fill=(h,k,t)=>h[k][t]!=null?h[k][t]:null;
   put('pm',(h,t)=>fill(h,'pressure_msl',t)!=null?Math.round(h.pressure_msl[t]*10)/10:null);
-  put('cc',(h,t)=>fill(h,'cloud_cover',t));
+  const CK=['cloud_cover_low','cloud_cover_mid','cloud_cover_high'];
+  put('cc',(h,t)=>CK.some(k=>h[k][t]==null)?null:Math.round(100*(1-(1-h[CK[0]][t]/100)*(1-h[CK[1]][t]/100)*(1-h[CK[2]][t]/100)))); // total from the 3 layers (random overlap)
+  put('cl',(h,t)=>fill(h,CK[0],t));put('cm',(h,t)=>fill(h,CK[1],t));put('ch',(h,t)=>fill(h,CK[2],t));
   put('pr',(h,t)=>fill(h,'precipitation',t)!=null?Math.round(h.precipitation[t]/3*10)/10:null); // มม. ต่อ 3 ชม. → มม./ชม.
   for(const l of LV){const T=lvName(l)?`temperature_${l}hPa`:'temperature_2m',WS=lvName(l)?`wind_speed_${l}hPa`:'wind_speed_10m',WD=lvName(l)?`wind_direction_${l}hPa`:'wind_direction_10m';
     put('t'+l,(h,t)=>fill(h,T,t)!=null?Math.round(h[T][t]):null);
@@ -2794,7 +2800,8 @@ function windAt(lat,lon,lv){lv=lv||curLvl();const rw=wxWind(lat,lon,lv);if(rw)re
   return {sp:Math.max(4,sp),dir};
 }
 const STORM={lat:25.5,lon:127.5};
-function cloudAt(lat,lon){const rv=wxVal('cc',lat,lon);if(rv!=null)return rv;const jl=jetLat(lon);
+const cloudKey=()=>{const k=st.clv||'cc';return k==='cc'||(typeof cloudStops==='function'&&cloudStops().some(c=>c.k===k))?k:'cc'};
+function cloudAt(lat,lon){const rv=wxVal(cloudKey(),lat,lon);if(rv!=null)return rv;const jl=jetLat(lon);
   let c=48+28*Math.sin(lat*.35+lon*.21)+18*Math.sin(lat*.9-lon*.3)+24*Math.exp(-(((lat-jl)/5)**2));
   const r=hav(lat,lon,STORM.lat,STORM.lon);c+=55*Math.exp(-((r/380)**2));return clamp(c,0,100)}
 function tempAt(lat,lon,lv){const rv=wxVal('t'+(lv||curLvl()),lat,lon);if(rv!=null)return rv;const h=LVI[lv||curLvl()].h;return (h<=11?15-6.5*h:-56.5)+0.3*(35-Math.abs(lat))*(Math.min(h,11)/11)+2*Math.sin(lon*.15)-(h>9?2*Math.exp(-(((lat-jetLat(lon))/6)**2)):0)}
@@ -2807,7 +2814,9 @@ function rainAt(lat,lon){const rv=wxVal('pr',lat,lon);if(rv!=null)return rv;
 let SNAP=D.qgen;
 const QK=D.quakes.map(a=>({lat:a[0],lon:a[1],mag:a[2],dep:a[3],t:a[4],ts:a[5]}));
 /* live earthquakes (USGS, magnitude 4.5+, last 30 days): cached, refreshed when online and older than 3 h */
-function quakeUse(c){if(!c||c.gen<=SNAP)return;SNAP=c.gen;QK.length=0;c.list.forEach(a=>QK.push({lat:a[0],lon:a[1],mag:a[2],dep:a[3],t:a[4],ts:a[5]}))}
+function quakeUse(c){if(!c||c.gen<=SNAP)return;SNAP=c.gen;QK.length=0;c.list.forEach(a=>QK.push({lat:a[0],lon:a[1],mag:a[2],dep:a[3],t:a[4],ts:a[5]}));quakeTrim()}
+// owner 2026-12-22: only the last 30 days, everywhere (map, lists, sheets)
+function quakeTrim(){const lim=Date.now()-30*864e5;for(let i=QK.length-1;i>=0;i--)if(QK[i].t<lim)QK.splice(i,1)}quakeTrim();setInterval(()=>{const n=QK.length;quakeTrim();if(QK.length!==n)dirty=true},36e5);
 quakeUse(lsGet('mf-quake'));
 function quakeFetch(){return fetch('https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/4.5_month.geojson').then(r=>r.json()).then(j=>{
   const c={gen:j.metadata.generated,list:j.features.map(f=>[+f.geometry.coordinates[1].toFixed(3),+f.geometry.coordinates[0].toFixed(3),f.properties.mag,Math.round(f.geometry.coordinates[2]),f.properties.time,f.properties.tsunami?1:0])};
@@ -2900,7 +2909,7 @@ function buildTimeline(){GS.length=0;AL.length=0;TT.length=1;N=Math.floor(TOT/DS
 placeMetrics();
 
 /* ---------- state ---------- */
-const st={lvl:'auto',style:'toon',base:true,s:3400,rate:reduce?0:60,layer:'none',follow:true,z:5.3,lat:0,lon:0,sel:null,bubble:null};
+const st={clv:(()=>{try{return JSON.parse(localStorage.getItem('mf-clv'))||'cc'}catch(e){return 'cc'}})(),lvl:'auto',style:'toon',base:true,s:3400,rate:reduce?0:60,layer:'none',follow:true,z:5.3,lat:0,lon:0,sel:null,bubble:null};
 let tSim=tOfS(st.s);
 const plane=()=>LIVE.on?[LIVE.last.lat,LIVE.last.lon]:routePos(st.s);
 /* รับตำแหน่งจริงจากแอปมือถือ: {lat,lon,alt,spd,hdg,t} */
@@ -2932,6 +2941,7 @@ function liveSnap(){const f=LIVE.last;if(!f)return;let bi=0,bd=1e9;for(let i=0;i
 
 /* ---------- canvas ---------- */
 const cv=$('#map'),ctx=cv.getContext('2d');let W=0,H=0,DPR=1,dirty=true,C={};
+cv.addEventListener('contextrestored',()=>{dirty=true;if(typeof rasPurge==='function')rasPurge()}); // the map itself came back after Android dropped it: draw again
 function readTheme(){const cs=getComputedStyle(document.documentElement);const g=n=>cs.getPropertyValue(n).trim();C={ocean:g('--ocean'),land:g('--land'),coast:g('--coast'),accent:g('--accent'),ink:g('--ink'),panel:g('--panel'),casing:g('--route-case'),sun:g('--sun'),mint:g('--mint'),coral:g('--coral'),urban:g('--urban'),road:g('--road')};dirty=true}
 function resize(){const r=cv.getBoundingClientRect();DPR=Math.min(2,devicePixelRatio||1);W=r.width;H=r.height;cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);dirty=true;layoutBottom()}
 const BB=D.bb;
@@ -2973,24 +2983,30 @@ const CLOUD_LT=[[0,[60,80,110,0]],[35,[60,80,110,.14]],[70,[55,75,105,.36]],[100
    - until the new picture is ready the last picture of the same layer stays on screen (also after new data / the 3-hourly step)
    - the other heights of wind/temperature are built ahead in spare time, so the altitude slider hits ready pictures */
 const RAS_MAX=24,rasOrder=[],RAS_LAST={};
-function rasPut(key,c){rasters[key]=c;rasOrder.push(key);while(rasOrder.length>RAS_MAX){const k=rasOrder.shift();if(k!==key)delete rasters[k]}}
+/* Android may drop the GPU copy of a picture kept off screen (memory pressure, app in the background):
+   the canvas then draws as nothing. A lost picture is thrown away and built again (owner 2026-12-22: layers went blank). */
+const rasOk=c=>!(c&&c.__x&&typeof c.__x.isContextLost==='function'&&c.__x.isContextLost());
+function rasPurge(){let n=0;for(const k in rasters)if(!rasOk(rasters[k])){delete rasters[k];n++}for(const k in RAS_LAST)if(!rasOk(RAS_LAST[k])){delete RAS_LAST[k];n++}if(n){dirty=true;tick.need=true}return n}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)rasPurge()});
+function rasPut(key,c){c.addEventListener&&c.addEventListener('contextlost',()=>{rasPurge()});rasters[key]=c;rasOrder.push(key);while(rasOrder.length>RAS_MAX){const k=rasOrder.shift();if(k!==key)delete rasters[k]}}
 const BG={q:[],on:0};
 // background job queue: pri 0 = the picture on screen, 1 = isobars, 2 = ahead of time; same id → one job (fresh: start it again)
 function bgRun(id,mk,pri,fresh){let j=BG.q.find(x=>x.id===id);if(j&&fresh){BG.q.splice(BG.q.indexOf(j),1);j=null}if(j)j.pri=Math.min(j.pri,pri);else BG.q.push({id,g:mk(),pri});BG.q.sort((a,b)=>a.pri-b.pri);if(!BG.on){BG.on=1;setTimeout(bgStep,0)}}
 function bgStep(){const t0=performance.now();while(BG.q.length&&performance.now()-t0<8){const j=BG.q[0];let r;try{r=j.g.next()}catch(e){r={done:true};console.error(e)}if(r.done){const i=BG.q.indexOf(j);if(i>=0)BG.q.splice(i,1)}}
   if(window.__BGT)__BGT.push([Math.round(t0),Math.round(performance.now()-t0)]); // test hook: slice lengths
   if(BG.q.length)setTimeout(bgStep,BG.q[0].pri>1?40:4);else BG.on=0}
-const rasKey=(key0,lv,lt)=>key0+((key0==='wind'||key0==='temp')?':'+lv:'')+':wx'+(WX?WX.at:0)+'-'+(WXW?WXW.at:0)+':'+wxStep()+(lt?':lt':'');
+const rasKey=(key0,lv,lt)=>key0+((key0==='wind'||key0==='temp'||key0==='cloud')?':'+lv:'')+':wx'+(WX?WX.at:0)+'-'+(WXW?WXW.at:0)+':'+wxStep()+(lt?':lt':'');
 // the slider heights that have real data (R3: the world grid has no 200 hPa → no 11.8 km stop unless the route grid has it)
 const has200=()=>gOn(WX)&&(WX.lv||WX_LV).includes(200);
 const lvStops=()=>has200()?LVORD:LVORD.filter(l=>l!==200);
-function raster(key0){if(!wxOn()&&WXLAY.includes(key0))return null;if(key0==='temp')tempScale();const lv=key0==='jet'?250:curLvl(),lt=key0==='cloud'&&isLightMap(),key=rasKey(key0,lv,lt);
+function raster(key0){if(!wxOn()&&WXLAY.includes(key0))return null;if(key0==='temp')tempScale();const lv=key0==='jet'?250:key0==='cloud'?cloudKey():curLvl(),lt=key0==='cloud'&&isLightMap(),key=rasKey(key0,lv,lt);
+  if(rasters[key]&&!rasOk(rasters[key]))rasPurge();if(RAS_LAST[key0]&&!rasOk(RAS_LAST[key0]))delete RAS_LAST[key0];
   if(rasters[key])return RAS_LAST[key0]=rasters[key];
   for(const j of BG.q)if(j.pri===0&&j.id!==key&&j.id!=='syn')j.pri=2; // the slider moved on: the height wanted now goes first
   bgRun(key,()=>rasterGen(key0,lv,lt,key),0);return RAS_LAST[key0]||null}
 function* rasterGen(key0,lv,lt,key){const ow=540,y0=mercY(BB[2]),y1=mercY(BB[0]),oh=Math.round(ow*(y1-y0)/((BB[3]-BB[1])/360));
   const S=lt?CLOUD_LT:key0==='temp'?tempStops(lv):LAYERS[key0].stops,lvK=key0==='wind'||key0==='temp'||key0==='jet';
-  const ks=key0==='pres'?['pm']:key0==='cloud'?['cc']:key0==='storm'?['pr']:key0==='temp'?['t'+lv]:['u'+lv,'v'+lv];
+  const ks=key0==='pres'?['pm']:key0==='cloud'?[lv]:key0==='storm'?['pr']:key0==='temp'?['t'+lv]:['u'+lv,'v'+lv];
   // one grid ready to read: column weights once; a grid without this height is left out (R3: no 10.4 km data shown as 11.8 km)
   const prep=g=>{if(!gOn(g)||(lvK&&!(g.lv||WX_LV).includes(lv)))return null;const A=ks.map(k=>g.v[gKey(g,k)]);if(A.some(a=>!a))return null;
     const n=g.nx,cw=new Float64Array(ow*4),ci=new Int32Array(ow*4),ex=new Float64Array(ow);
@@ -3004,7 +3020,7 @@ function* rasterGen(key0,lv,lt,key){const ow=540,y0=mercY(BB[2]),y1=mercY(BB[0])
     const l=Math.min(lo[c0],lo[c1],lo[c2],lo[c3]),h=Math.max(hi[c0],hi[c1],hi[c2],hi[c3]);return s<l?l:s>h?h:s};
   const R=prep(WX),Wd=prep(WXW),two=ks.length>1,N=2048,v0=S[0][0],v1=S[S.length-1][0],lut=new Float32Array(N*4);
   for(let q=0;q<N;q++){const c=colorAt({stops:S},v0+(v1-v0)*q/(N-1));lut[q*4]=c[0];lut[q*4+1]=c[1];lut[q*4+2]=c[2];lut[q*4+3]=c[3]*255}
-  const oc=document.createElement('canvas');oc.width=ow;oc.height=oh;const x=oc.getContext('2d'),im=x.createImageData(ow,oh),d=im.data,sc=(N-1)/(v1-v0);
+  const oc=document.createElement('canvas');oc.width=ow;oc.height=oh;const x=oc.getContext('2d',{willReadFrequently:true}),im=x.createImageData(ow,oh),d=im.data,sc=(N-1)/(v1-v0);
   for(let j=0;j<oh;j++){const lat=invY(y0+(j+.5)/oh*(y1-y0));if(R)row(R,lat);if(Wd)row(Wd,lat);
     for(let i=0;i<ow;i++){const k=(j*ow+i)*4,er=R&&R.ey>=0&&R.ex[i]>=0?Math.min(1,Math.min(R.ey,R.ex[i])/2):-1,ew=Wd&&Wd.ey>=0&&Wd.ex[i]>=0?Math.min(1,Math.min(Wd.ey,Wd.ex[i])/2):-1,ed=Math.max(er,ew,0);
       if(!ed){d[k+3]=0;continue}let v;
@@ -3014,8 +3030,8 @@ function* rasterGen(key0,lv,lt,key){const ow=540,y0=mercY(BB[2]),y1=mercY(BB[0])
     if((j&7)===7)yield}
   x.putImageData(im,0,0);yield;
   // soften once (cached): an isolated rain/cloud spot on the 7.5° world grid otherwise shows as a square blob (fix_map R4)
-  let out=oc;const bl=(key0==='storm'||key0==='cloud')?(gOn(WX)?1.5:5):(gOn(WX)?.6:1.5);if(typeof x.filter==='string'){const o2=document.createElement('canvas');o2.width=ow;o2.height=oh;const x2=o2.getContext('2d'),pd=24,wd=document.createElement('canvas');wd.width=ow+2*pd;wd.height=oh;const xw=wd.getContext('2d');xw.drawImage(oc,pd,0);xw.drawImage(oc,pd-ow,0);xw.drawImage(oc,pd+ow,0); // wrap round 180° so the blur leaves no seam
-    x2.filter=`blur(${bl}px)`;x2.drawImage(wd,-pd,0);out=o2}
+  let out=oc;const bl=(key0==='storm'||key0==='cloud')?(gOn(WX)?1.5:5):(gOn(WX)?.6:1.5);if(typeof x.filter==='string'){const o2=document.createElement('canvas');o2.width=ow;o2.height=oh;const x2=o2.getContext('2d',{willReadFrequently:true}),pd=24,wd=document.createElement('canvas');wd.width=ow+2*pd;wd.height=oh;const xw=wd.getContext('2d',{willReadFrequently:true});xw.drawImage(oc,pd,0);xw.drawImage(oc,pd-ow,0);xw.drawImage(oc,pd+ow,0); // wrap round 180° so the blur leaves no seam
+    x2.filter=`blur(${bl}px)`;x2.drawImage(wd,-pd,0);out=o2;o2.__x=x2}if(!out.__x)out.__x=x;
   rasPut(key,out);dirty=true;
   // build the other heights ahead (nearest first), so moving the slider shows a ready picture
   if(lvK&&key0!=='jet'&&st.layer===key0){const L=lvStops(),i0=L.indexOf(lv);L.map((l,i)=>[Math.abs(i-i0),l]).sort((a,b)=>a[0]-b[0]).forEach(([,l])=>{if(l===lv)return;const k2=rasKey(key0,l,lt);if(!rasters[k2])bgRun(k2,()=>rasterGen(key0,l,lt,k2),2)})}}
@@ -3049,7 +3065,7 @@ function path(poly){const J=PJ();ctx.beginPath();for(let i=0;i<poly.length;i++){
 function arrow(x,y,ang,len,w,col){ctx.save();ctx.translate(x,y);ctx.rotate(ang);ctx.lineCap='round';ctx.lineJoin='round';
   for(const [lw,c] of [[w+2,'rgba(10,30,50,.5)'],[w,col]]){ctx.strokeStyle=c;ctx.lineWidth=lw;ctx.beginPath();ctx.moveTo(-len/2,0);ctx.lineTo(len/2,0);ctx.moveTo(len/2-w*1.6,-w*1.5);ctx.lineTo(len/2,0);ctx.lineTo(len/2-w*1.6,w*1.5);ctx.stroke()}ctx.restore()}
 function drawPlane(x,y,ang){ctx.save();ctx.translate(x,y);ctx.rotate((ang-90)*RAD);ctx.scale(.68,.68);
-  const t=performance.now()/1000,pulse=reduce?0:(t%1.8)/1.8;ctx.strokeStyle='rgba(255,255,255,'+(.55*(1-pulse))+')';ctx.lineWidth=4;ctx.beginPath();ctx.arc(0,0,26+pulse*26,0,7);ctx.stroke();
+
   ctx.fillStyle='rgba(8,24,40,.3)';ctx.beginPath();ctx.ellipse(3,6,24,13,0,0,7);ctx.fill();
   // a plain jet silhouette, nose along +x (2026-12-21 redesign: no cartoon face)
   ctx.beginPath();const P=[[32,0],[26,-3.5],[6,-3.5],[-6,-28],[-13,-28],[-5,-3.5],[-19,-3.5],[-25,-12],[-30,-12],[-27,0]];
@@ -3138,7 +3154,7 @@ function drawQuakes(rects=[]){
   qhits=[];const L=LAYERS.quake,qd=qDays()*864e5,now=Date.now(),list=QK.filter(q=>now-q.t<=qd).concat(st.test?[TESTQ]:[]).sort((a,b)=>a.mag-b.mag);
   for(const q of list){const p=projP(q.lat,q.lon);if(p[0]<-40||p[1]<-40||p[0]>W+40||p[1]>H+40)continue;const r=qR(q.mag),c=colorAt({stops:L.barStops},q.dep);
     ctx.beginPath();ctx.arc(p[0],p[1],r,0,7);ctx.fillStyle=`rgba(${c[0]|0},${c[1]|0},${c[2]|0},.82)`;ctx.fill();ctx.lineWidth=q.test?3:2;ctx.strokeStyle=q.test?'#ff7a59':'#fff';if(q.test)ctx.setLineDash([6,4]);ctx.stroke();ctx.setLineDash([]);
-    if((Date.now()-q.t)/36e5<24&&!reduce){const k=(performance.now()/1400)%1;ctx.strokeStyle=`rgba(255,255,255,${.8*(1-k)})`;ctx.lineWidth=3;ctx.beginPath();ctx.arc(p[0],p[1],r+k*18,0,7);ctx.stroke()}
+    if((Date.now()-q.t)/36e5<24)pulseAdd('q'+q.t+':'+q.lat,p[0],p[1],r,r+20,'#ffffff',1.6); // only quakes reported in the last 24 h
     if(q.ts){ctx.fillStyle='#38c6f7';ctx.strokeStyle='#12304e';ctx.lineWidth=2;ctx.beginPath();ctx.arc(p[0]+r*.75,p[1]-r*.75,5,0,7);ctx.fill();ctx.stroke()}
     if(q.mag>=5.8&&!overlaps([p[0]-17,p[1]-9,34,18],rects)&&rects.push([p[0]-17,p[1]-9,34,18])){ctx.font='700 12px \"IBM Plex Sans Thai\",sans-serif';ctx.textAlign='center';ctx.lineWidth=4;ctx.strokeStyle='rgba(8,24,40,.8)';ctx.strokeText('M'+q.mag,p[0],p[1]+4);ctx.fillStyle='#fff';ctx.fillText('M'+q.mag,p[0],p[1]+4);ctx.textAlign='start'}
     if(st.quakeSel===q){ctx.strokeStyle=C.sun;ctx.lineWidth=4;ctx.beginPath();ctx.arc(p[0],p[1],r+6,0,7);ctx.stroke()}
@@ -3155,7 +3171,15 @@ function label(txt,x,y,font,col,rects){ctx.font=font;const w=ctx.measureText(txt
 function labelNear(txt,x,y,r,font,col,rects,far){ctx.font=font;const w=ctx.measureText(txt).width;
   const C=far?[[x+r+4,y+5],[x-r-4-w,y+5],[x-w/2,y-r-8],[x-w/2,y+r+18],[x+32,y+5],[x-32-w,y+5],[x-w/2,y-34],[x-w/2,y+44]]:[[x+r+4,y+5],[x-r-4-w,y+5]]; // right of the marker, else left
   for(const [a,b] of C){if(a<2||a+w>W-2)continue;const lr=label(txt,a,b,font,col,rects);if(lr)return lr}return null}
-function render(){
+const PULSE=new Map();let PNEXT=[];
+function pulseAdd(k,x,y,r0,r1,col,dur){PNEXT.push({k,x,y,r0,r1,col,dur})}
+// one DOM ring per pulse; the same ring keeps running while the map moves (only its position changes)
+function pulseSync(){const box=document.getElementById('pulses');if(!box){PNEXT=[];return}const seen=new Set();
+  for(const p of PNEXT){if(p.x<-60||p.y<-60||p.x>W+60||p.y>H+60)continue;let e=PULSE.get(p.k);
+    if(!e){e=document.createElement('div');e.className='pz';e.innerHTML='<i></i>';box.appendChild(e);PULSE.set(p.k,e);e.firstChild.style.cssText=`width:${2*p.r1}px;height:${2*p.r1}px;margin:${-p.r1}px 0 0 ${-p.r1}px;border-color:${p.col};animation-duration:${p.dur}s;--s0:${(p.r0/p.r1).toFixed(3)}`}
+    const tf=`translate(${p.x.toFixed(1)}px,${p.y.toFixed(1)}px)`;if(e.style.transform!==tf)e.style.transform=tf;seen.add(p.k)}
+  for(const [k,e] of PULSE)if(!seen.has(k)){e.remove();PULSE.delete(k)}PNEXT=[]}
+function render(){PNEXT=[];
   if(!W)return;const SP=stylePal();ctx.setTransform(DPR,0,0,DPR,0,0);ctx.fillStyle=SP.ocean;ctx.fillRect(0,0,W,H);
   ctx.lineJoin='round';
   if(SP.tiles)drawTiles();else if(st.z>=4.2)eachCopy(()=>drawLand10(SP));else eachCopy(()=>{const J=PJ(),t=new Path2D();for(const poly of D.land){if(!poly.bb)poly.bb=bboxOf(poly);const b=poly.bb,xa=b[2]*J.k+J.ox,xb=b[3]*J.k+J.ox;if(xb<-20||xa>W+20)continue;for(let i=0;i<poly.length;i++){const p=poly[i],x=p[1]*J.k+J.ox,y=mY(p)*J.S+J.oy;i?t.lineTo(x,y):t.moveTo(x,y)}t.closePath()}ctx.fillStyle=SP.land;ctx.fill(t);ctx.lineWidth=SP.cw;ctx.strokeStyle=SP.coast;ctx.stroke(t)});
@@ -3198,7 +3222,7 @@ function render(){
     const isNext=nextAlert&&nextAlert.ev===p,r0=p.type==='city'?cityR(p)*1.1:11;
     // a marker never covers a name already placed (fix_map R6): its box joins the shared list too
     const mb=[q[0]-r0,q[1]-r0,2*r0,2*r0];if(!isNext&&(!free(q[0],q[1],r0)||overlaps(mb,rects)))continue;marks.push([q[0],q[1],r0]);if(!isNext)rects.push(mb);
-    if(isNext&&!reduce){const t=(performance.now()/900)%1;ctx.strokeStyle='rgba(255,207,63,'+(1-t)+')';ctx.lineWidth=4;ctx.beginPath();ctx.arc(q[0],q[1],14+t*20,0,7);ctx.stroke()}
+    if(isNext)pulseAdd('n'+(p.id||p.th),q[0],q[1],14,36,'#ffcf3f',1.4);
     if(isNext){ctx.strokeStyle=C.sun;ctx.lineWidth=4;ctx.beginPath();ctx.arc(q[0],q[1],17,0,7);ctx.stroke()}
     let lr=null;
     if(p.type==='city'){const r=cityR(p),x=q[0],y=q[1];ctx.lineWidth=3;ctx.strokeStyle='#12304e';ctx.lineJoin='round';
@@ -3213,7 +3237,8 @@ function render(){
   for(const l of ISOLAB)label(l.t,l.x,l.y,'700 12px \"IBM Plex Sans Thai\",sans-serif','#fff',rects);
   if(typeof drawTraffic==='function')drawTraffic(rects);
   {const q=pred[Math.min(pred.length-1,4)];if(q){const s=projP(q[0],q[1]);if(s[0]>40&&s[0]<W-90&&s[1]>150&&s[1]<H-60){ctx.font='700 12px \"IBM Plex Sans Thai\",sans-serif';const w=ctx.measureText('คาดการณ์').width+16,r=[s[0]+10,s[1]-30,w,20];if(!overlaps(r,rects)){ctx.fillStyle='rgba(18,48,78,.9)';ctx.beginPath();ctx.roundRect(r[0],r[1],w,20,10);ctx.fill();ctx.fillStyle='#fff';ctx.textBaseline='alphabetic';ctx.fillText('คาดการณ์',r[0]+8,r[1]+14)}}}}
-  if(!noGps())drawPlane(pp[0],pp[1],heading(st.s));
+  if(!noGps()){drawPlane(pp[0],pp[1],heading(st.s));pulseAdd('plane',pp[0],pp[1],18,38,'rgba(255,255,255,.75)',1.8)}
+  pulseSync();
   dirty=false}
 function loop(now){
   if(st.rate>0&&st.s<TOT){const dt=Math.min(.1,(now-(loop.t||now))/1000);tSim+=dt*st.rate;st.s=sOfT(tSim);if(st.s>=TOT-1){st.rate=0;paintDemo()}dirty=true;tick.need=true}
@@ -3222,8 +3247,8 @@ function loop(now){
   // battery + slow phones: full speed only while a finger is on the map; otherwise ~15 fps, and none behind full-screen pages
   const cover=!document.getElementById('hub').hidden||document.body.classList.contains('skyon'),busy=ptrs.size>0;
   // 2026-12-19 battery: nothing changed → only the pulsing ring moves: 4 fps for 20 s after the last touch, then none; following the plane 4 fps, the demo flight 8 fps; full speed only under a finger
-  if(busy)loop.touch=now;
-  const idle=!dirty&&(reduce||now-(loop.touch||0)>20000);
+  if(busy)loop.touch=now;{const pz=document.getElementById('pulses');if(pz&&pz.classList.contains('off')!==cover)pz.classList.toggle('off',cover)}
+  const idle=!dirty; // the rings are CSS now: no map redraws just for them
   if(!idle&&!cover&&(busy||now-(loop.r||0)>(st.rate>0?125:250))){render();loop.r=now}
   if(tick.need&&now-(tick.t||0)>200){tick();tick.t=now}
   if(document.hidden){document.addEventListener('visibilitychange',()=>requestAnimationFrame(loop),{once:true});return}
@@ -3233,8 +3258,9 @@ function loop(now){
 window.PLX=Object.assign(window.PLX||{},{loopState:()=>({dirty,tick:tick.need,rate:st.rate,s:st.s,TOT,touch:loop.touch,now:performance.now(),follow:st.follow,ptrs:ptrs.size,reduce})}); // ไว้ทดสอบ
 window.MAPT={st,render:()=>render(),setLayer:k=>setLayer(k),wxChanged:x=>wxChanged(x),bg:()=>BG.q.map(j=>j.id+' '+j.pri),ras:()=>Object.keys(rasters),noWx:()=>{WX=null;WXW=null;for(const k in rasters)delete rasters[k];buildLegend();dirty=true},buildLegend:()=>buildLegend(),iso:L=>{const o=ISO.find(o=>o.L===L);return o.lines.map(l=>[l.length,Math.min(...l.map(p=>p[1])).toFixed(1),Math.max(...l.map(p=>p[1])).toFixed(1),Math.min(...l.map(p=>p[0])).toFixed(1),Math.max(...l.map(p=>p[0])).toFixed(1)])},syn:()=>({GD,G0,GN,GM,iso:ISO.map(o=>[o.L,o.lines.length,o.lines.reduce((m,l)=>Math.max(m,...l.map(p=>p[1])),-999)])})}; // map test hook (fix_map 2026-12-22)
 function wake(){if(document.hidden){document.addEventListener('visibilitychange',()=>requestAnimationFrame(loop),{once:true});return}
-  if(!document.getElementById('hub').hidden||document.body.classList.contains('skyon')){setTimeout(wake,200);return} // a full-screen page covers the map
-  const now=performance.now();let go=ptrs.size>0||dirty||tick.need||(st.rate>0&&st.s<TOT)||(!reduce&&now-(loop.touch||0)<20000);
+  const cov=!document.getElementById('hub').hidden||document.body.classList.contains('skyon'),pz=document.getElementById('pulses');if(pz&&pz.classList.contains('off')!==cov)pz.classList.toggle('off',cov); // Z6: rings stop under full-screen pages
+  if(cov){setTimeout(wake,200);return} // a full-screen page covers the map
+  const now=performance.now();let go=ptrs.size>0||dirty||tick.need||(st.rate>0&&st.s<TOT);
   if(!go&&st.follow){const p=plane();go=Math.abs(p[0]-st.lat)+Math.abs(wrapLon(p[1]-st.lon))>1e-5}
   if(go){loop.t=now;requestAnimationFrame(loop)}else setTimeout(wake,100)}
 
@@ -3277,13 +3303,19 @@ function buildLegend(){const L=LAYERS[st.layer],isSpd=L.kind==='speed',lg=$('#le
   const hasLv=st.layer==='wind'||st.layer==='temp',lvi=st.lvl==='auto'?0:Math.max(1,lvStops().indexOf(curLvl())+1),lvBtn='',lvTop=LVI[lvStops()[lvStops().length-1]].h;
   const lvRow=hasLv?`<div class="lvrow2"><span class="lve" aria-hidden="true">✈</span><input id="lvsl" type="range" min="0" max="${lvStops().length}" step="1" value="${lvi}" aria-label="ความสูงของข้อมูล" aria-valuetext="${lvLabel()}"><span class="lve" aria-hidden="true">${lvTop} กม.</span></div>`:'';
   const lvOut=hasLv?`<output id="lvout" title="ความสูงของข้อมูล">${lvShort()}</output>`:'';
+  // owner 2026-12-22: heights read as named air layers; clouds pick low / mid / high
+  const cS=st.layer==='cloud'&&typeof cloudStops==='function'?cloudStops():[],hasC=cS.length>1,ci=Math.max(0,cS.findIndex(c=>c.k===cloudKey())),cNow=cS[ci];
+  const airRow=hasLv&&typeof AIRL!=='undefined'?`<button id="lvinfo" aria-label="ความรู้เรื่องชั้นอากาศนี้"><b>${AIRL[curLvl()].n}</b><span>${AIRL[curLvl()].cl[0].replace(/ \(.*$/,'')}${AIRL[curLvl()].cl.length>1?' ฯลฯ':''}</span><i>ความรู้ ›</i></button>`:hasC?`<button id="lvinfo" aria-label="ความรู้เรื่องชั้นเมฆนี้"><b>${cNow.n}</b><span>${cNow.h}</span><i>ความรู้ ›</i></button>`:'';
+  const cRow=hasC?`<div class="lvrow2"><span class="lve" aria-hidden="true">ทุกชั้น</span><input id="clsl" type="range" min="0" max="${cS.length-1}" step="1" value="${ci}" aria-label="ชั้นเมฆ" aria-valuetext="${cNow.n}"><span class="lve" aria-hidden="true">เมฆสูง</span></div>`:'';
   const unitBtn=isSpd?`<button class="unit" id="unitbtn" aria-label="เปลี่ยนหน่วยความเร็ว">${spu()} ⇄</button>`:st.layer==='quake'?`<span class="seg2">${[1,7,30].map(d=>`<button data-qd="${d}" aria-pressed="${qDays()===d}">${d} วัน</button>`).join('')}</span>`:'';
-  lg.innerHTML=head(`<span class="lgr">${lvOut}${unitBtn}</span>`)+lvRow+`<div id="barwrap"><div id="bar" style="background:${barCss(L)}"></div><div id="mark"><span id="markv"></span><i></i></div></div>
+  lg.innerHTML=head(`<span class="lgr">${lvOut}${unitBtn}</span>`)+lvRow+cRow+airRow+`<div id="barwrap"><div id="bar" style="background:${barCss(L)}"></div><div id="mark"><span id="markv"></span><i></i></div></div>
   <div id="ticks">${L.ticks.map(v=>`<span>${fmtVal(L,v)}</span>`).join('')}</div>${st.layer==='quake'?`<div class="qnote qrow"><span>สีวง = ความลึก (กม.) · วงใหญ่ = แรงมาก · อัปเดต ${new Date(SNAP).toLocaleString('th-TH',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</span></div>`:''}${layerWarn(st.layer)?`<div class="lgwarn"><span>! ${layerWarn(st.layer)}</span><button id="lgretry">โหลดใหม่</button></div>`:''}`;
   $('#lgname').onclick=()=>openTopic(L.topic);
   if($('#lgretry'))$('#lgretry').onclick=()=>dsRun(true);
   document.querySelectorAll('#legend [data-qd]').forEach(b=>b.onclick=()=>{st.qdays=+b.dataset.qd;lsSet('mf-qdays',st.qdays);buildLegend();dirty=true});
-  if(hasLv){const sl=$('#lvsl');sl.oninput=()=>{const v=+sl.value;st.lvl=v?lvStops()[v-1]:'auto';$('#lvout').innerHTML=lvShort();sl.setAttribute('aria-valuetext',lvLabel());hideBubble();if(st.layer==='temp'){tempScale();$('#bar').style.background=barCss(L);$('#ticks').innerHTML=L.ticks.map(v=>`<span>${fmtVal(L,v)}</span>`).join('')}updateMark();dirty=true;tick()};sl.onchange=()=>{updateMark()}}
+  if($('#lvinfo'))$('#lvinfo').onclick=()=>openAirLayer(hasC?cloudKey():curLvl());
+  if(hasC){const sl=$('#clsl');sl.oninput=()=>{st.clv=cS[+sl.value].k;lsSet('mf-clv',st.clv);const c=cS[+sl.value];sl.setAttribute('aria-valuetext',c.n);$('#lvinfo').innerHTML=`<b>${c.n}</b><span>${c.h}</span><i>ความรู้ ›</i>`;hideBubble();updateMark();dirty=true;tick()}}
+  if(hasLv){const sl=$('#lvsl');sl.oninput=()=>{const v=+sl.value;st.lvl=v?lvStops()[v-1]:'auto';$('#lvout').innerHTML=lvShort();const A=AIRL[curLvl()];if($('#lvinfo'))$('#lvinfo').innerHTML=`<b>${A.n}</b><span>${A.cl[0].replace(/ \(.*$/,'')}${A.cl.length>1?' ฯลฯ':''}</span><i>ความรู้ ›</i>`;sl.setAttribute('aria-valuetext',lvLabel());hideBubble();if(st.layer==='temp'){tempScale();$('#bar').style.background=barCss(L);$('#ticks').innerHTML=L.ticks.map(v=>`<span>${fmtVal(L,v)}</span>`).join('')}updateMark();dirty=true;tick()};sl.onchange=()=>{updateMark()}}
   if(isSpd)$('#unitbtn').onclick=()=>{const o=Object.keys(SPD);U.speed=o[(o.indexOf(U.speed)+1)%o.length];buildLegend();tick();refreshBubble()};
   thGlueEl(lg);updateMark()}
 function curVal(lat,lon){const L=LAYERS[st.layer];return L.f(lat,lon)}
@@ -3453,7 +3485,7 @@ function shortTitle(title,tag){let t=String(title),g=tag||'';const m=t.match(/^(
 function layered(art,title,tag,l1,l2,l3,src,extra=''){const ok=s=>s&&String(s).trim()&&s!=='—';[title,tag]=shortTitle(title,tag);return `<div class="art"><button class="ibtn" data-art aria-label="ที่มาของภาพ">i</button>${art}</div><h2 id="stitle">${title}</h2>${tag?`<div class="tag">${tag}</div>`:''}${txtHtml(l1,'lv1')}${extra}
  ${ok(l2)?`<div class="lvl">${txtHtml(l2)}</div>`:''}${ok(l3)?`<h4 class="sech">ตัวเลขและที่มา</h4><div class="lvl l3">${txtHtml(l3)}</div>`:''}${ok(src)?`<div class="src">${txtHtml(src)}</div>`:''}`}
 /* R20: Thai compound words the browser splits across lines ("สนาม/บิน") are wrapped in nowrap spans, text nodes only (never attributes, svg, inputs) */
-function thGlueEl(root){if(!root||!root.ownerDocument)return;const stop=root.parentElement,TH_GLUE_RE=thGlueEl.re||(thGlueEl.re=new RegExp([/* V11: a number and its unit stay on one line */'[~−-]?\\d[\\d,.]*\\s?(?:รอบต่อวัน|กม\\./ชม\\.|กม\\.|ม\\./วิ|ม\\.|ล้านคน|ล้าน|ปีแสง|ชม\\.|ชั่วโมง|เส้น|ดวง|ครั้ง|นาที|วินาที|°C|°|hPa|ฟุต|น\\.|วัน|ปี)(?![\\u0E00-\\u0E7F])','\\d{1,2} [ก-ฮ]\\.[ก-ฮ]\\.(?: \\d{1,2}:\\d{2})?','ภาค(?:ตะวันออกเฉียงเหนือ|ตะวันออก|ตะวันตก|กลาง|เหนือ|ใต้)','สีบอกความแรง','บอกความแรง','บนฟ้า','ทั่วโลก','ไปก่อน','ความสูงบิน','ดูข้อมูล','พื้นสั่น','วงกลมใหญ่','ขอบฟ้า','เวลาไทย','กลางวัน','กลางคืน','รุ่งสาง','การบิน','ล้านคน','ปีแสง','jet stream','ตะวันออกเฉียงเหนือ','ตะวันออกเฉียงใต้','ตะวันตกเฉียงเหนือ','ตะวันตกเฉียงใต้','ความกดอากาศสูง','ความกดอากาศต่ำ','ความกดอากาศ','ระดับน้ำทะเล','ผ่านขั้วโลก','ดวงอาทิตย์','เครื่องบิน','ระดับทะเล','ดวงจันทร์','ตะวันออก','ขั้วโลก','น้ำทะเล','สนามบิน','แข็งแรง','เมื่อวาน','หน้าต่าง','ตะวันตก','ภูเขาไฟ','พารัลแลกซ์','ทันสมัย','แม่เหล็ก','กระแสลมกรด','ข้างขึ้น','ข้างแรม'].join('|'),'g'));
+function thGlueEl(root){if(!root||!root.ownerDocument)return;const stop=root.parentElement,TH_GLUE_RE=thGlueEl.re||(thGlueEl.re=new RegExp([/* V11: a number and its unit stay on one line */'[~−-]?\\d[\\d,.]*\\s?(?:รอบต่อวัน|กม\\./ชม\\.|กม\\.|ม\\./วิ|ม\\.|ล้านคน|ล้าน|ปีแสง|ชม\\.|ชั่วโมง|เส้น|ดวง|ครั้ง|นาที|วินาที|°C|°|hPa|ฟุต|น\\.|วัน|ปี)(?![\\u0E00-\\u0E7F])','\\d{1,2} [ก-ฮ]\\.[ก-ฮ]\\.(?: \\d{1,2}:\\d{2})?','ภาค(?:ตะวันออกเฉียงเหนือ|ตะวันออก|ตะวันตก|กลาง|เหนือ|ใต้)','สีบอกความแรง','บอกความแรง','บนฟ้า','ทั่วโลก','ไปก่อน','ภาคพื้น','ความสูง','เมฆสูง','ตอนนี้','ของมัน','รูปทั่ง','ลาง ๆ','ความสูงบิน','ดูข้อมูล','พื้นสั่น','วงกลมใหญ่','ขอบฟ้า','เวลาไทย','กลางวัน','กลางคืน','รุ่งสาง','การบิน','ล้านคน','ปีแสง','jet stream','ตะวันออกเฉียงเหนือ','ตะวันออกเฉียงใต้','ตะวันตกเฉียงเหนือ','ตะวันตกเฉียงใต้','ความกดอากาศสูง','ความกดอากาศต่ำ','ความกดอากาศ','ระดับน้ำทะเล','ผ่านขั้วโลก','ดวงอาทิตย์','เครื่องบิน','ระดับทะเล','ดวงจันทร์','ตะวันออก','ขั้วโลก','น้ำทะเล','สนามบิน','แข็งแรง','เมื่อวาน','หน้าต่าง','ตะวันตก','ภูเขาไฟ','พารัลแลกซ์','ทันสมัย','แม่เหล็ก','กระแสลมกรด','ข้างขึ้น','ข้างแรม'].join('|'),'g'));
   const tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{for(let e=n.parentElement;e&&e!==stop;e=e.parentElement){if(/^(svg|text|tspan|style|script|textarea|option|title)$/i.test(e.tagName)||e.classList.contains('nw'))return NodeFilter.FILTER_REJECT}TH_GLUE_RE.lastIndex=0;if(!TH_GLUE_RE.test(n.nodeValue))return NodeFilter.FILTER_SKIP;const pd=getComputedStyle(n.parentElement).display;return /flex|grid/.test(pd)?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT}}),L=[];/* text directly inside a flex/grid box would become its own item: left alone */
   while(tw.nextNode())L.push(tw.currentNode);
   for(const n of L){const s=n.nodeValue,f=document.createDocumentFragment();let i=0;TH_GLUE_RE.lastIndex=0;let m;while((m=TH_GLUE_RE.exec(s))){if(m.index>i)f.appendChild(document.createTextNode(s.slice(i,m.index)));const sp=document.createElement('m-nw');sp.className='nw';sp.textContent=m[0];f.appendChild(sp);i=m.index+m[0].length}if(i<s.length)f.appendChild(document.createTextNode(s.slice(i)));n.parentNode.replaceChild(f,n)}}
@@ -4321,7 +4353,7 @@ function hubRender(){const V={home:hubHome,route:hubRoute,log:hubLog,aero:hubAer
 function openHub(v){hub.hidden=false;hstack=[];hview=v||'home';hubRender()}
 $('#menubtn').onclick=()=>openHub();$('#hx').onclick=()=>{hub.hidden=true};
 $('#hback').onclick=()=>{if(hstack.length){hview=hstack.pop();hubRender()}else hub.hidden=true};
-hbody.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){hubGo(g.dataset.go);return}const tp=e.target.closest('[data-topic]');if(tp){const id=tp.dataset.topic;if(!READ.has(id)){READ.add(id);lsSet('mf-read',[...READ]);if(hview==='learn')setTimeout(hubLearnMarks,0)}openTopic(id)}});
+hbody.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){hubGo(g.dataset.go);return}const ar=e.target.closest('[data-airl]');if(ar){const v=ar.dataset.airl;if(!READ.has('air:'+v)){READ.add('air:'+v);lsSet('mf-read',[...READ]);if(hview==='learn')setTimeout(hubLearnMarks,0)}openAirLayer(/^\d+$/.test(v)?+v:v);return}const tp=e.target.closest('[data-topic]');if(tp){const id=tp.dataset.topic;if(!READ.has(id)){READ.add(id);lsSet('mf-read',[...READ]);if(hview==='learn')setTimeout(hubLearnMarks,0)}openTopic(id)}});
 const TILEC={donate:'#ff7a59',route:'#38c6f7',log:'#ff7a8a',aero:'#ffcf3f',metar:'#7be0a8',pre:'#a99cff',learn:'#ffa14a'};
 const tile=(go,ic,t,s)=>`<button class="htile" data-go="${go}"><span class="hi"><svg viewBox="0 0 24 24" width="24" height="24">${HIC[ic]}</svg></span><b>${t}</b><small>${s}</small></button>`;
 function hubHome(){const trip=typeof tripSet==='function'&&tripSet();
@@ -4545,6 +4577,7 @@ const GROUPS=[['การบินและเดินทาง','plane',['spee
 const READMARK='<small class="hp-ok" style="flex:none;font-size:12.5px">✓ อ่านแล้ว</small>';
 function hubLearn(){const last=lsGet('mf-quiz');
   hbody.innerHTML=`<div class="hp-list hp-quiz">${hrow('data-go="quiz"',hic('quiz'),'แบบทดสอบ 5 ข้อ',last&&last.n?`ครั้งล่าสุดได้ ${last.sc} / ${last.n} ข้อ · ทำใหม่ได้เสมอ`:'ทดสอบความเข้าใจ ใช้เวลาราว 2 นาที')}</div>`
+   +(typeof AIRL!=='undefined'?`<h3 class="hp-sec" style="display:flex;align-items:center;gap:10px">${hic('cloud')}<span style="flex:1">ชั้นของอากาศ จากพื้นถึงระดับบิน</span><span style="font-weight:500;font-size:12px">อ่านแล้ว ${[1000,850,700,500,300,250,200,'cc'].filter(l=>READ.has('air:'+l)).length}/8</span></h3><div class="hp-list">${[1000,850,700,500,300,250,200].map(l=>hrow(`data-airl="${l}"`,'',AIRL[l].n,AIRL[l].h.replace(/ \(.*?\)/,''),(READ.has('air:'+l)?READMARK:'')+CHEV)).join('')}${hrow('data-airl="cc"','','เมฆแต่ละชั้น','เมฆต่ำ เมฆกลาง และเมฆสูง',(READ.has('air:cc')?READMARK:'')+CHEV)}</div>`:'')
    +GROUPS.map(([g,ic,ids])=>{const list=ids.filter(i=>T[i]||i==='safety'),rd=list.filter(i=>READ.has(i)).length;
      return `<h3 class="hp-sec" style="display:flex;align-items:center;gap:10px">${hic(ic)}<span style="flex:1">${g}</span><span style="font-weight:500;font-size:12px">อ่านแล้ว ${rd}/${list.length}</span></h3><div class="hp-list">${list.map(i=>hrow(`data-topic="${i}"`,'',(T[i]&&T[i].title)||'เมื่อเกิดเหตุ: ควรทำอย่างไร','',(READ.has(i)?READMARK:'')+CHEV)).join('')}</div>`}).join('')}
 const hubLearnMarks=()=>{if(hub.hidden||hview!=='learn')return;const y=hbody.scrollTop;hubLearn();hbody.scrollTop=y};
@@ -6562,8 +6595,59 @@ window.__back=function(){const q=s=>document.querySelector(s);
   return false};
 PLX.HR=HR;PLX.useRoute=useRoute;PLX.setRoute=setRoute;
 
-const BUILD_ID='1222-1241';
+const BUILD_ID='1222-1747';
 /* settings version line: now built inside openSettings() (tpl.html), no observer (R41) */
+
+/* ---------- ชั้นอากาศ (owner 2026-12-22): the height slider is read as named air layers, each with its clouds and plain facts ---------- */
+// cloud heights follow Open-Meteo's split: low 0–2 km, mid 2–6 km, high above 6 km
+const AIRL={
+ 1000:{n:'ภาคพื้น',h:'ใกล้พื้น (ลม 10 ม. · อุณหภูมิ 2 ม.)',km:0.1,cl:['หมอก (เมฆที่แตะพื้น)'],k:['ลมและอุณหภูมิที่เราวัดกันทุกวัน','ลมช้ากว่าข้างบน เพราะเสียดสีกับพื้น ต้นไม้ และตึก','เครื่องบินขึ้นและลงจอดสวนลม นักบินจึงดูลมภาคพื้นทุกครั้ง','กลางคืนอากาศใกล้พื้นเย็นตัวเร็ว เช้ามืดจึงมีหมอกได้ง่าย']},
+ 850:{n:'ชั้นเมฆต่ำ',h:'สูงราว 1.5 กม. (850 hPa) · ชั้นเมฆต่ำ 0–2 กม.',km:1.5,cl:['คิวมูลัส (ก้อนขาวฟู)','สเตรตัส (แผ่นเทาเรียบ)','สเตรโตคิวมูลัส (ก้อนเทาติดกันเป็นแผ่น)'],k:['อากาศร้อนจากพื้นลอยขึ้นมาถึงชั้นนี้ เครื่องจึงมักสั่นตอนไต่ระดับ','เครื่องบินผ่านชั้นนี้ภายในไม่กี่นาทีหลังขึ้น','ยิ่งสูงอากาศยิ่งเย็น ลดราว 6.5 °C ทุก 1 กม.','เมฆฝนฟ้าคะนองเริ่มก่อตัวจากฐานในชั้นนี้']},
+ 700:{n:'ชั้นเมฆกลาง',h:'สูงราว 3 กม. (700 hPa) · ชั้นเมฆกลาง 2–6 กม.',km:3,cl:['อัลโตคิวมูลัส (ก้อนเล็กเรียงเป็นแถว)','อัลโตสเตรตัส (แผ่นเทาบาง เห็นดวงอาทิตย์ลาง ๆ)'],k:['เมฆชื่อขึ้นต้นด้วย "อัลโต" แปลว่าชั้นกลาง','เครื่องบินใบพัดขนาดเล็กหลายแบบบินที่ระดับนี้','อากาศเหลือราว 70% ของที่พื้น','ลมชั้นนี้พาความชื้นและฝนเคลื่อนไปตามทิศของมัน']},
+ 500:{n:'ชั้นเมฆกลางตอนบน',h:'สูงราว 5.6 กม. (500 hPa)',km:5.6,cl:['อัลโตสเตรตัส','ยอดเมฆฝนที่กำลังก่อตัวสูงขึ้น'],k:['อากาศครึ่งหนึ่งของโลกอยู่ต่ำกว่าระดับนี้ ความกดอากาศเหลือครึ่งเดียว','นักอุตุนิยมวิทยาใช้ลมระดับนี้บอกทิศที่พายุจะเคลื่อนไป','ต่ำกว่า 0 °C แทบตลอดปี แม้ในเขตร้อน','ยอดเขาที่สูงกว่านี้มีหิมะทั้งปี']},
+ 300:{n:'ชั้นเมฆสูง',h:'สูงราว 9.2 กม. (300 hPa) · ชั้นเมฆสูง เหนือ 6 กม.',km:9.2,cl:['ซีรัส (ริ้วขาวบางเหมือนขนนก)','ซีโรสเตรตัส (ม่านบาง ทำให้เห็นวงรอบดวงอาทิตย์)','ซีโรคิวมูลัส (เกล็ดเล็กละเอียด)'],k:['เมฆชั้นนี้เป็นเกล็ดน้ำแข็ง ไม่ใช่หยดน้ำ','เส้นขาวหลังเครื่องบิน (contrail) เกิดในชั้นนี้','ที่ความสูง 9 กม. อุณหภูมิราว −40 °C และยิ่งสูงยิ่งเย็นลง','เครื่องบินเริ่มเข้าระดับบินเดินทางจากชั้นนี้']},
+ 250:{n:'ชั้นบินเดินทาง',h:'สูงราว 10.4 กม. (250 hPa)',km:10.4,cl:['ซีรัส','ยอดเมฆฝนฟ้าคะนองที่แผ่เป็นรูปทั่ง'],k:['เครื่องบินโดยสารบินระดับนี้ อากาศเบา ประหยัดน้ำมัน','กระแสลมกรดแรงสุดแถวนี้ บางวันเกิน 250 กม./ชม.','อุณหภูมินอกเครื่องราว −50 °C','บินตามลมกรดถึงเร็วขึ้น บินสวนลมถึงช้าลง']},
+ 200:{n:'ชั้นบินสูง',h:'สูงราว 11.8 กม. (200 hPa)',km:11.8,cl:['ซีรัส','ยอดคิวมูโลนิมบัส (เมฆฝนฟ้าคะนอง)'],k:['เครื่องบินเที่ยวยาวบินสูงขึ้นมาระดับนี้เมื่อน้ำมันเบาลง','ใกล้ "โทรโพพอส" ในเขตอบอุ่น โทรโพพอสคือเพดานของชั้นที่มีเมฆและฝน','โทรโพพอสสูงราว 16–17 กม. ในเขตร้อน และราว 9 กม. ที่ขั้วโลก','เมฆฝนฟ้าคะนองชนเพดานนี้แล้วแผ่ออกเป็นรูปทั่ง']}};
+const CLOUDL=[{k:'cc',n:'ทุกชั้น',h:'เมฆรวมทุกความสูง'},{k:'cl',n:'เมฆต่ำ',h:'0–2 กม.',p:850},{k:'cm',n:'เมฆกลาง',h:'2–6 กม.',p:700},{k:'ch',n:'เมฆสูง',h:'เหนือ 6 กม.',p:300}];
+// which cloud layers have data (a world file from before 0.4.4 has only the total)
+function cloudStops(){return CLOUDL.filter(c=>c.k==='cc'||[WX,WXW].some(g=>gOn(g)&&g.v&&g.v[c.k]))}
+function airSvg(sel){const Y=km=>232-km*16,X=338;
+  const band=(a,b,fill,lab,on)=>`<rect x="34" y="${Y(b)}" width="${X-34}" height="${Y(a)-Y(b)}" fill="${fill}" opacity="${on?1:.55}"/>${on?`<rect x="34" y="${Y(b)}" width="${X-34}" height="${Y(a)-Y(b)}" fill="none" stroke="#38c6f7" stroke-width="2"/>`:''}<text x="${X-8}" y="${(Y(a)+Y(b))/2+4}" text-anchor="end" font-size="12" font-weight="${on?700:600}" fill="${on?'#38c6f7':'#cfe0f2'}">${lab}</text>`;
+  const lowOn=sel===850||sel==='cl',midOn=sel===700||sel===500||sel==='cm',highOn=sel===300||sel===250||sel==='ch';
+  const puff=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}"/><circle cx="${x+r*1.1}" cy="${y-r*.5}" r="${r*1.2}"/><circle cx="${x+r*2.3}" cy="${y}" r="${r}"/><rect x="${x}" y="${y}" width="${r*2.3}" height="${r*.9}"/>`;
+  let s=`<svg viewBox="0 0 340 250" width="100%" role="img" aria-label="ผังชั้นอากาศจากพื้นถึง 13 กม." style="display:block;margin:6px 0 10px;background:#0c1d33;border-radius:14px">`;
+  s+=band(12,13,'#0a1628','สตราโทสเฟียร์',false)+band(6,12,'#132a47','ชั้นเมฆสูง',highOn)+band(2,6,'#17324f','ชั้นเมฆกลาง',midOn)+band(0,2,'#1b3a58','ชั้นเมฆต่ำ',lowOn);
+  s+=`<line x1="34" x2="${X}" y1="${Y(12)}" y2="${Y(12)}" stroke="#ffcf3f" stroke-dasharray="5 4" stroke-width="1.5"/><text x="40" y="${Y(12)-5}" font-size="11" fill="#ffcf3f">โทรโพพอส ~12 กม. (เขตร้อน ~16 กม.)</text>`;
+  s+=`<rect x="34" y="${Y(0)}" width="${X-34}" height="16" fill="#3a3326"/><text x="40" y="${Y(0)+12}" font-size="11" font-weight="600" fill="#e8dcc0"${sel===1000?' text-decoration="underline"':''}>ภาคพื้น</text>`;
+  for(const k of [0,2,4,6,8,10,12])s+=`<text x="28" y="${Y(k)+4}" text-anchor="end" font-size="10.5" fill="#8fa6bf">${k}</text>`;
+  s+=`<text x="4" y="14" font-size="10.5" fill="#8fa6bf">กม.</text>`;
+  // clouds: low cumulus + stratus, mid altocumulus, high cirrus, a thunderstorm tower with its anvil
+  s+=`<g fill="#e9f1f8" opacity=".9">${puff(48,Y(1.1),7)}${puff(56,Y(3.7),4)}${puff(78,Y(4),4)}${puff(100,Y(3.7),4)}</g><rect x="92" y="${Y(.7)}" width="40" height="7" rx="3.5" fill="#b9c7d6"/>`;
+  s+=`<g fill="none" stroke="#e9f1f8" stroke-width="2" stroke-linecap="round" opacity=".85"><path d="M48 ${Y(8.6)} q18 -9 40 -4"/><path d="M60 ${Y(8)} q16 -7 34 -3"/></g>`;
+  // thunderstorm: a tower from the low layer up to the tropopause, spreading into an anvil
+  s+=`<path d="M168 ${Y(.8)} L222 ${Y(.8)} L216 ${Y(8.8)} Q236 ${Y(10.4)} 268 ${Y(11.3)} L270 ${Y(11.9)} L122 ${Y(11.9)} L124 ${Y(11.3)} Q156 ${Y(10.4)} 174 ${Y(8.8)} Z" fill="#dfe8f1" opacity=".85"/><text x="196" y="${Y(10.95)}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#24364d">เมฆฝนฟ้าคะนอง</text>`;
+  // the plane at cruise height
+  s+=`<g transform="translate(120 ${Y(10.4)}) rotate(90) scale(.7)" fill="#fff"><path d="M0 -14l2.6 9.2 9.8 5.4v2.6l-9.8-2.6v6l2.9 2.7v1.8L0 23.5l-5.5 1.3v-1.8l2.9-2.7v-6l-9.8 2.6v-2.6l9.8-5.4z"/></g>`;
+  const km=typeof sel==='number'?AIRL[sel].km:null;
+  if(km!=null){s+=`<line x1="34" x2="${X}" y1="${Y(km)}" y2="${Y(km)}" stroke="#38c6f7" stroke-width="2.5"/><circle cx="34" cy="${Y(km)}" r="5" fill="#38c6f7"/>`}
+  return s+'</svg>'}
+// sel = a level (1000…200) or a cloud key ('cc','cl','cm','ch')
+function openAirLayer(sel){if(sel==null)sel=curLvl();try{if(typeof READ!=='undefined'&&!READ.has('air:'+sel)){READ.add('air:'+sel);lsSet('mf-read',[...READ])}}catch(e){} /* counted wherever it is opened */const isC=typeof sel==='string',c=isC?CLOUDL.find(x=>x.k===sel):null,p=isC?c.p:sel,L=p?AIRL[p]:null,q=plane();
+  const rows=[];
+  const no200=!isC&&p===200&&!has200();
+  if(wxOn()&&!no200){if(isC){const v=wxVal(sel,q[0],q[1]);if(v!=null)rows.push([(c.k==='cc'?'เมฆรวม':c.n)+' ตรงเครื่องบิน',nf(Math.round(v))+'%'])}
+    else{const w=wxWind(q[0],q[1],p),t=wxVal('t'+p,q[0],q[1]);if(w)rows.push([p===1000?'ลมที่พื้น ใต้เครื่องบิน':'ลมชั้นนี้ ตรงเครื่องบิน',fmtVal(LAYERS.wind,w.sp)+' '+unitOf(LAYERS.wind)]);if(t!=null)rows.push([p===1000?'อุณหภูมิที่พื้น':'อุณหภูมิชั้นนี้',nf(Math.round(t))+' °C'])}}
+  const title=isC?(c.k==='cc'?'เมฆทุกชั้น':c.n+' ('+c.h+')'):L.n,tag=isC?(c.k==='cc'?'รวมเมฆต่ำ กลาง และสูง':'ชั้นเมฆ · '+L.n):'ชั้นอากาศ · '+L.h;
+  const facts=isC&&c.k==='cc'?['ตัวเลขคือส่วนของท้องฟ้าที่มีเมฆบัง เมื่อมองจากพื้นหรือจากอวกาศ','เลือกดูทีละชั้นได้: เมฆต่ำ เมฆกลาง และเมฆสูง','บนเครื่องบิน เมฆต่ำและกลางอยู่ใต้เครื่อง เมฆสูงอาจอยู่ระดับเดียวกับเครื่อง']:L.k;
+  const others=(isC?cloudStops().map(x=>[x.k,x.n]):lvStops().map(l=>[l,AIRL[l].n])).filter(x=>x[0]!==sel);
+  openSheet(`<h2 id="stitle">${title}</h2><div class="tag">${tag}</div>${airSvg(sel)}${rows.length?hgcX(rows):no200?'<p class="lv1">ค่าลมและอุณหภูมิของชั้นนี้จะมีเมื่อแอปโหลดอากาศรอบเส้นทางบินได้</p>':''}
+   ${L?`<h3>เมฆที่พบในชั้นนี้</h3><ul class="bl">${L.cl.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}<h3>น่ารู้</h3><ul class="bl">${facts.map(x=>`<li>${x}</li>`).join('')}</ul>
+   ${no200?'':`<button class="skymore" id="airmap" style="display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;margin:12px 0;border-radius:14px;border:0;background:var(--accent);color:#04121f;font-family:var(--f-display);font-weight:700;font-size:15px">ดูชั้นนี้บนแผนที่</button>`}
+   <h3>${isC?'ชั้นเมฆอื่น':'ชั้นอื่น'}</h3><div class="airo">${others.map(x=>`<button data-air="${x[0]}">${x[1]}</button>`).join('')}</div>
+   <div class="src">ข้อมูลเมฆ ลม และอุณหภูมิ: Open-Meteo (CC BY 4.0) · ความสูงของชั้นเป็นค่าเฉลี่ย เปลี่ยนตามฤดูและละติจูด</div>`);
+  if($('#airmap'))$('#airmap').onclick=()=>{if(isC){st.clv=sel;if(st.layer!=='cloud')setLayer('cloud')}else{st.lvl=p;if(st.layer!=='wind'&&st.layer!=='temp')setLayer('wind')}buildLegend();dirty=true;tick();closeSheet()};
+  document.querySelectorAll('#sbody [data-air]').forEach(b=>b.onclick=()=>{const v=b.dataset.air;openAirLayer(isC?v:+v)})}
+PLX.air=openAirLayer;
 
 /* ---------- อภิธานศัพท์: คำเฉพาะในหน้าข้อมูลจะขีดเส้นใต้ แตะแล้วเปิดคำอธิบาย ---------- */
 // [คำที่ใช้ค้นในข้อความ (regex string), ชื่อหัวข้อ, คำอธิบาย]
@@ -6845,7 +6929,7 @@ function openQuake(q){const e=q.ts?'<p class="lv1" style="font-size:16px;border-
 function openQuakeAlert(r){const q=r.q,lv=r.level>=3?'ควรระวังมาก':r.level===2?'ควรระวัง':'เฝ้าระวัง';
   openSheet(`<div class="art"><button class="ibtn" data-art aria-label="ที่มาของภาพ">i</button>${ART.quake()}</div><h2 id="stitle">แผ่นดินไหว <m-nw class="nw">M&nbsp;${q.mag}</m-nw> ${q.test?'(ตัวอย่าง)':''}</h2><div class="tag">${agoOf(q)} · ${placeOf(q)} · ระดับ${lv}</div>`+(q.test?'<p class="lv1" style="font-size:16px;border-left:5px solid var(--coral);padding-left:10px">ตัวอย่างการเตือนเท่านั้น ไม่ใช่เหตุการณ์จริง</p>':'')+quakeFacts(q)+(q.ts?'<p class="lv1" style="font-size:16px;border-left:5px solid var(--sun);padding-left:10px">หน่วยงานเตือนภัยสึนามิประเมินเหตุการณ์นี้ ให้ติดตามประกาศทางการ</p>':'')+`<p class="src"><b>ไม่ใช่ประกาศเตือนภัยทางการ</b><br>• แอปประเมินระดับจากขนาดและระยะห่าง<br>• ทำตามเจ้าหน้าที่และประกาศทางการ</p>`+safetyHtml()+`<button class="deeper" data-topic="quake" style="margin-top:12px">เรียนรู้: แผ่นดินไหว</button> <button class="deeper" data-topic="tsunami">เรียนรู้: สึนามิ</button> <button class="deeper" data-act="events">ดูสิ่งที่จะเห็นข้างหน้า</button>`)}
 function openWindProfile(lat,lon){const al=AL[Math.min(N-1,Math.round(st.s/DS))],ok200=!wxOn()||(has200()&&!!gCell(WX,lat,lon)),mine=lvlForAlt(al)===200&&!ok200?250:lvlForAlt(al);
-  const rows=LVS.filter(l=>l.p!==200||ok200).map(l=>{ /* R3: no 11.8 km row where only 10.4 km data exists */const w=windAt(lat,lon,l.p);return `<div class="wprow${l.p===mine?' cur':''}"><span class="wh">${l.p===1000?'พื้นผิว':l.h+' กม.'}<small>${l.p===1000?'':l.p+' hPa'}</small>${l.p===mine?'<small class="cur">เครื่องบิน</small>':''}</span><div class="wbar"><i style="width:${Math.min(100,w.sp/300*100)}%"></i></div><svg width="22" height="22" viewBox="-11 -11 22 22" style="transform:rotate(${w.dir-90}deg);flex:none"><path d="M-8 0H7M2-5l6 5-6 5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><b>${sp(w.sp)}</b></div>`}).join('');
+  const rows=LVS.filter(l=>l.p!==200||ok200).map(l=>{ /* R3: no 11.8 km row where only 10.4 km data exists */const w=windAt(lat,lon,l.p);return `<div class="wprow${l.p===mine?' cur':''}"><span class="wh">${l.p===1000?'ภาคพื้น':l.h+' กม.'}<small>${typeof AIRL!=='undefined'&&l.p!==1000?AIRL[l.p].n:''}</small>${l.p===mine?'<small class="cur">เครื่องบิน</small>':''}</span><div class="wbar"><i style="width:${Math.min(100,w.sp/300*100)}%"></i></div><svg width="22" height="22" viewBox="-11 -11 22 22" style="transform:rotate(${w.dir-90}deg);flex:none"><path d="M-8 0H7M2-5l6 5-6 5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><b>${sp(w.sp)}</b></div>`}).join('');
   const t=T.windlevels;openSheet(layered(ART.wind(),t.title,`จุด ${nf(lat,1)}°, ${nf(lon,1)}° · หน่วย ${spu()} · ลูกศรชี้ทางที่ลมพัดไป`,t.l1,t.l2,t.l3,t.src,`<div class="wprof">${rows}</div>`))}
 function openEvents(){const ev=nextEvents(12);
   openSheet(`<h2 id="stitle">สิ่งที่จะเห็นข้างหน้า</h2><div class="tag">คำนวณจากเส้นทางและความสูงตอนนี้ · ด้านขวา/ซ้ายนับตามทิศที่เครื่องบินหันไป</div>`+(ev.length?ev.map(e=>{const p=e.ev,[a,u]=whenText(e.mins);return `<button class="evrow" data-place="${p.id}"><div class="tm">${a}<small>${u}</small></div><div><div class="nm">${p.th}</div><div class="d">${p.type==='storm'?'ทางใต้':p.right?'ทางขวา':'ทางซ้าย'} · ห่าง ~${nf(Math.round(pDist(p)/5)*5)} กม.${p.elev?' · สูง '+alt(p.elev)+' '+altu():''}</div></div></button>`}).join(''):'<p>ไม่มีอะไรรออยู่ข้างหน้าแล้ว</p>')+'<ul class="bl srcl"><li>แอปเตือนก่อนถึงราว 15 นาที (Android เตือนแม้จอดับ)</li><li>เห็นจริงหรือไม่ ขึ้นกับเมฆ กลางวัน/กลางคืน และฝั่งที่นั่ง</li></ul>')}
