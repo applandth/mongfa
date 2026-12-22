@@ -1,17 +1,17 @@
 """World weather grid for the Mongfa app (runs on GitHub Actions every 6 hours, writes wx/world.json).
 One server download for everyone instead of every phone asking Open-Meteo itself (free tier: 10,000 calls a day per IP).
 Grid every 7.5 deg (22 x 48 points), 48 h every 3 h, heights 250/300/500/700/850 hPa + ground. Keys match the app (prototype/wx.js):
-pm sea-level pressure hPa, cc cloud %, pr rain mm/h, t<lv> temperature C, u<lv>/v<lv> wind km/h (towards).
+pm sea-level pressure hPa, cc cloud % (cl/cm/ch = low/mid/high cloud %), pr rain mm/h, t<lv> temperature C, u<lv>/v<lv> wind km/h (towards).
 Level 1000 = ground (2 m temperature, 10 m wind). Data: Open-Meteo (CC BY 4.0).
-Cost (Open-Meteo counts points x max(1, variables/10)): 1056 points x 21 variables = ~2,218 calls a run,
-~8,870 a day at 4 runs (free: 10,000/day, 5,000/hour, 600/min); paced to 450 calls a minute, so a run takes ~5 min.
+Cost (Open-Meteo counts points x max(1, variables/10)): 1056 points x 23 variables = ~2,429 calls a run,
+~9,715 a day at 4 runs (free: 10,000/day, 5,000/hour, 600/min); paced to 450 calls a minute, so a run takes ~5 min.
 Also writes wx/tle.txt: satellite orbits from CelesTrak (groups stations + visual), read by the app before CelesTrak itself."""
 import json, math, os, sys, time, urllib.request, urllib.error
 
 ST, LA0, LO0 = 7.5, -75.0, -180.0
 NY, NX = int(157.5 / ST) + 1, int(round(360 / ST))
 LV = [250, 300, 500, 700, 850, 1000]
-VARS = ['pressure_msl', 'cloud_cover', 'precipitation', 'temperature_2m', 'wind_speed_10m', 'wind_direction_10m']
+VARS = ['pressure_msl', 'cloud_cover_low', 'cloud_cover_mid', 'cloud_cover_high', 'precipitation', 'temperature_2m', 'wind_speed_10m', 'wind_direction_10m']
 for l in LV[:-1]:
     VARS += [f'wind_speed_{l}hPa', f'wind_direction_{l}hPa', f'temperature_{l}hPa']
 CH = 48  # points per request (one row of the grid)
@@ -66,7 +66,15 @@ def put(key, f):
             a.append(x)
     v[key] = a
 put('pm', lambda h, i: None if h['pressure_msl'][i] is None else round(h['pressure_msl'][i], 1))
-put('cc', lambda h, i: h['cloud_cover'][i])
+def ccs(h, i):  # total cloud from the 3 layers (random overlap): asking total too would cost one more variable
+    a = [h[k][i] for k in ('cloud_cover_low', 'cloud_cover_mid', 'cloud_cover_high')]
+    if any(x is None for x in a):
+        return None
+    return round(100 * (1 - (1 - a[0] / 100) * (1 - a[1] / 100) * (1 - a[2] / 100)))
+put('cc', ccs)
+put('cl', lambda h, i: h['cloud_cover_low'][i])
+put('cm', lambda h, i: h['cloud_cover_mid'][i])
+put('ch', lambda h, i: h['cloud_cover_high'][i])
 put('pr', lambda h, i: None if h['precipitation'][i] is None else round(h['precipitation'][i] / 3, 1))
 for l in LV:
     T, S, D = (('temperature_2m', 'wind_speed_10m', 'wind_direction_10m') if l == 1000 else
